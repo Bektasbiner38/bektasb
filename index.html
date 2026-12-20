@@ -1,0 +1,2238 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dikey Evren: Mariana Çukuru'ndan Derin Uzaya — Etkileşimli Bilimsel Atlas</title>
+    <meta name="description" content="Mariana Çukuru'nun 10.994 metre derinliğinden 100.000 km ötedeki derin uzaya uzanan etkileşimli dikey keşif atlası. Canlı basınç, sıcaklık telemetrisi, katman sesleri ve 25 ekstrem türün bilimsel analizi.">
+    <meta name="keywords" content="Mariana Çukuru, derin deniz canlıları, atmosfer katmanları, dikey evren, ekstremofiller, okyanus kuşakları, bilimsel atlas, tardigrad, hadal kuşak">
+    <meta name="author" content="Dikey Evren Bilimsel Keşif Projesi">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+    <meta name="theme-color" content="#0284c7">
+    <link rel="canonical" href="https://bektasbiner38.github.io/bektasb/">
+
+    <!-- Open Graph / Sosyal Medya Paylaşım Etiketleri -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="tr_TR">
+    <meta property="og:site_name" content="Dikey Evren Bilimsel Atlası">
+    <meta property="og:title" content="Dikey Evren: Mariana Çukuru'ndan Derin Uzaya">
+    <meta property="og:description" content="Deniz seviyesinden 10.994 metre aşağıya dalın veya 100.000 km yukarıya çıkın. Canlı telemetri ve ekstrem canlı ansiklopedisi.">
+    <meta property="og:url" content="https://bektasbiner38.github.io/bektasb/">
+
+    <!-- Twitter / X Kart Etiketleri -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Dikey Evren: Mariana Çukuru'ndan Derin Uzaya">
+    <meta name="twitter:description" content="Atmosfer ve okyanus katmanlarında etkileşimli bilimsel yolculuk ve ekstrem yaşam formları.">
+
+    <!-- Schema.org Yapılandırılmış Veri (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LearningResource",
+      "name": "Dikey Evren: Mariana Çukuru'ndan Derin Uzaya — Bilimsel Keşif Atlası",
+      "url": "https://bektasbiner38.github.io/bektasb/",
+      "description": "Mariana Çukuru'ndan ekzosfer ve derin uzaya kadar atmosfer ve okyanus katmanlarını, fiziksel parametreleri ve ekstrem yaşam formlarını inceleyen etkileşimli eğitim platformu.",
+      "inLanguage": "tr",
+      "educationalLevel": "Üniversite ve Genel Bilim",
+      "learningResourceType": "Etkileşimli Bilimsel Simülasyon ve Ansiklopedi",
+      "about": [
+        { "@type": "Thing", "name": "Mariana Çukuru" },
+        { "@type": "Thing", "name": "Okyanus Katmanları" },
+        { "@type": "Thing", "name": "Atmosfer Katmanları" },
+        { "@type": "Thing", "name": "Ekstremofil Canlılar" }
+      ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            color: #ffffff;
+            background-color: #0284c7;
+            transition: background-color 0.5s ease;
+            overflow-x: hidden;
+        }
+
+        /* Arka Plan Canvas */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Sol Üst: Canlı Telemetri Kokpiti (HUD) */
+        .hud-panel {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(8, 13, 26, 0.78);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 16px;
+            padding: 16px 20px;
+            width: 280px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+        }
+
+        .hud-header {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 1.5px;
+            color: #38bdf8;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #22c55e;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .hud-metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 7px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 5px;
+        }
+
+        .hud-metric .label {
+            font-size: 0.72rem;
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .hud-metric .value {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #fff;
+        }
+
+        .hud-zone {
+            margin-top: 8px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-align: center;
+            padding: 6px 8px;
+            border-radius: 8px;
+            background: rgba(56, 189, 248, 0.15);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            letter-spacing: 0.4px;
+            color: #bae6fd;
+        }
+
+        .audio-btn {
+            margin-top: 10px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #f8fafc;
+            padding: 8px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.25s ease;
+            text-align: center;
+        }
+
+        .audio-btn:hover {
+            background: rgba(56, 189, 248, 0.22);
+            border-color: #38bdf8;
+        }
+
+        .audio-btn.active {
+            background: rgba(34, 197, 94, 0.2);
+            border-color: #4ade80;
+            color: #bbf7d0;
+        }
+
+        /* Sağ Orta: Hızlı Işınlanma Menüsü */
+        .quick-nav {
+            position: fixed;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .quick-nav button {
+            background: rgba(8, 13, 26, 0.68);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 24px;
+            cursor: pointer;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.78rem;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.25s ease;
+            text-align: left;
+        }
+
+        .quick-nav button:hover,
+        .quick-nav button.active {
+            background: rgba(56, 189, 248, 0.35);
+            border-color: #38bdf8;
+            transform: translateX(-6px);
+        }
+
+        /* Katman Bölümleri */
+        .layer {
+            position: relative;
+            z-index: 10;
+            min-height: 150vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+        }
+
+        .content-box {
+            max-width: 690px;
+            width: 100%;
+            background: rgba(10, 16, 32, 0.68);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 24px;
+            padding: 32px 36px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .content-box:hover {
+            transform: translateY(-4px);
+        }
+
+        .layer-top-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .badge {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(56, 189, 248, 0.22);
+            border: 1px solid #38bdf8;
+            color: #e0f2fe;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .sci-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        .content-box h2 {
+            font-size: 1.95rem;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .layer-desc {
+            font-size: 0.98rem;
+            line-height: 1.65;
+            color: rgba(255, 255, 255, 0.86);
+            margin-bottom: 18px;
+        }
+
+        /* Katman Fiziksel Özellikler Şeridi */
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .stat-item span {
+            display: block;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 2px;
+        }
+
+        .stat-item strong {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.84rem;
+            color: #7dd3fc;
+        }
+
+        /* Canlı Türleri & Keşif Kartları Grid */
+        .organisms-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            letter-spacing: 0.8px;
+            color: #fde047;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .organisms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+            gap: 10px;
+        }
+
+        /* Yeni Sekmede Açılan Bağlantı Kartları */
+        .interactive-item {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-decoration: none;
+            color: #ffffff;
+            background: rgba(30, 58, 138, 0.45);
+            border: 1px solid rgba(125, 211, 252, 0.35);
+            padding: 13px 14px;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            text-align: left;
+            position: relative;
+        }
+
+        .interactive-item:hover {
+            background: rgba(2, 132, 199, 0.72);
+            border-color: #38bdf8;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(56, 189, 248, 0.35);
+        }
+
+        .item-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .item-name {
+            font-weight: 700;
+            font-size: 0.92rem;
+            line-height: 1.3;
+        }
+
+        .new-tab-icon {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: #38bdf8;
+            background: rgba(8, 13, 26, 0.55);
+            padding: 2px 6px;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        .item-latin {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.68);
+            font-style: italic;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .item-cta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.66rem;
+            color: #bae6fd;
+            opacity: 0.85;
+        }
+
+        /* 0 Metre Deniz Seviyesi Özel Tasarımı */
+        .sea-surface-layer {
+            flex-direction: column;
+            position: relative;
+        }
+
+        .horizon-guide {
+            text-align: center;
+            z-index: 12;
+            background: rgba(8, 13, 26, 0.65);
+            backdrop-filter: blur(12px);
+            padding: 32px 42px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            max-width: 560px;
+        }
+
+        .horizon-guide h1 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.6rem;
+            margin: 10px 0;
+        }
+
+        .horizon-guide p {
+            font-size: 0.96rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 14px;
+            line-height: 1.5;
+        }
+
+        .scroll-hint {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            letter-spacing: 1px;
+            color: #fde047;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .water-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to bottom, rgba(2, 132, 199, 0.45), rgba(3, 105, 161, 0.85));
+            border-top: 3px solid rgba(255, 255, 255, 0.75);
+            z-index: 5;
+        }
+
+        /* SEO ve Ekran Okuyucular İçin İndekslenebilir Bilimsel Arşiv Bölümü */
+        .seo-archive-footer {
+            position: relative;
+            z-index: 10;
+            max-width: 820px;
+            margin: 0 auto 60px;
+            padding: 28px 32px;
+            background: rgba(4, 9, 20, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 20px;
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.78);
+        }
+
+        .seo-archive-footer h2 {
+            font-size: 1.2rem;
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        .seo-archive-footer details summary {
+            cursor: pointer;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: #fde047;
+            margin-top: 10px;
+        }
+
+        .seo-archive-list {
+            margin-top: 16px;
+            display: grid;
+            gap: 14px;
+        }
+
+        .seo-archive-list article {
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .seo-archive-list h3 {
+            font-size: 0.98rem;
+            color: #e0f2fe;
+            margin-bottom: 4px;
+        }
+
+        @media (max-width: 820px) {
+            .quick-nav span { display: none; }
+            .hud-panel { width: 220px; padding: 12px; }
+            .stats-strip { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Arka Plan Partikül Kanvası -->
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <!-- Sol Üst: Canlı Telemetri Kokpiti (HUD) -->
+    <aside class="hud-panel" aria-label="Canlı Bilimsel Telemetri Paneli">
+        <div class="hud-header">
+            <span class="pulse-dot"></span> BİLİMSEL TELEMETRİ HUD
+        </div>
+        <div class="hud-metric">
+            <span class="label">İRTİFA / DERİNLİK</span>
+            <span class="value" id="altitude-display">0 m</span>
+        </div>
+        <div class="hud-metric">
+            <span class="label">BASINÇ</span>
+            <span class="value" id="pressure-display">1.00 atm</span>
+        </div>
+        <div class="hud-metric">
+            <span class="label">ORTAM SICAKLIĞI</span>
+            <span class="value" id="temp-display">20 °C</span>
+        </div>
+        <div class="hud-metric">
+            <span class="label">IŞIK ORANI</span>
+            <span class="value" id="light-display">%100 Güneş</span>
+        </div>
+        <div class="hud-zone" id="zone-display">DENİZ SEVİYESİ (0 M)</div>
+        <button class="audio-btn" id="audio-toggle" aria-label="Katmana özel ortam sesini aç veya kapat">🔇 KATMAN SESİ: KAPALI</button>
+    </aside>
+
+    <!-- Sağ Orta: Hızlı Işınlanma Navigasyonu -->
+    <nav class="quick-nav" aria-label="Katmanlar Arası Hızlı Geçiş Menüsü">
+        <button data-target="deep-space" title="Derin Uzay (+100.000 km)">🌌 <span>Derin Uzay</span></button>
+        <button data-target="thermosphere" title="Termosfer & ISS (+408 km)">🛰️ <span>Termosfer</span></button>
+        <button data-target="stratosphere" title="Stratosfer & Ozon (+35 km)">🎈 <span>Stratosfer</span></button>
+        <button data-target="troposphere" title="Troposfer & Everest (+8.848 m)">🏔️ <span>Troposfer</span></button>
+        <button data-target="sea-level" class="active" title="Deniz Seviyesi (0 m)">🌊 <span>Deniz Seviyesi</span></button>
+        <button data-target="epipelagic" title="Güneş Işığı Kuşağı (-100 m)">🐬 <span>Güneş Kuşağı</span></button>
+        <button data-target="mesopelagic" title="Alacakaranlık Kuşağı (-600 m)">🦑 <span>Alacakaranlık</span></button>
+        <button data-target="bathypelagic" title="Gece Yarısı Kuşağı (-2.500 m)">🐡 <span>Gece Yarısı</span></button>
+        <button data-target="abyssopelagic" title="Abisal Düzlükler (-4.500 m)">🐙 <span>Abisal Bölge</span></button>
+        <button data-target="hadalpelagic" title="Mariana Çukuru (-10.994 m)">🐟 <span>Hadal Kuşak</span></button>
+    </nav>
+
+    <!-- ANA DİKEY EVREN YOLCULUĞU -->
+    <main id="universe-track">
+
+        <!-- 1. DERİN UZAY & EKZOSFER (+100.000 km) -->
+        <section class="layer" id="deep-space" data-alt="100000000" data-zone="EKZOSFER & YILDIZLARARASI UZAY" data-light="%0 (Kozmik Radyasyon)">
+            <div class="content-box">
+                <div class="layer-top-meta">
+                    <span class="badge">+100.000 km</span>
+                    <span class="sci-tag">Yüksek Vakum • Kozmik Mikrodalga Arkaplan</span>
+                </div>
+                <h2>Ekzosfer & Derin Uzay</h2>
+                <p class="layer-desc">Dünya atmosferinin gezegenlerarası boşlukla birleştiği dış sınır. Hidrojen ve helyum atomları birbirleriyle çarpışmadan yüzlerce kilometre yol alabilir. Burada ses iletilmez ve kozmik radyasyon filtresizdir.</p>
+                
+                <div class="stats-strip">
+                    <div class="stat-item"><span>YERÇEKİMİ</span><strong>~0.04 m/s²</strong></div>
+                    <div class="stat-item"><span>GAZ YAPISI</span><strong>%90 Hidrojen, %10 He</strong></div>
+                    <div class="stat-item"><span>RADYASYON</span><strong>Yüksek Kozmik Işın</strong></div>
+                </div>
+
+                <div class="organisms-title">🔬 DETAYLI DOSYAYI YENİ SEKMEDE AÇ (_BLANK)</div>
+                <div class="organisms-grid">
+                    <a href="#tardigrad" target="_blank" rel="noopener" class="interactive-item" data-entry="tardigrad" title="Tardigrad bilimsel inceleme dosyasını yeni sekmede aç">
+                        <div class="item-header-row">
+                            <span class="item-name">🦠 Tardigrad (Su Ayısı)</span>
+                            <span class="new-tab-icon">↗</span>
+                        </div>
+                        <span class="item-latin">Hypsibius exemplaris</span>
+                        <span class="item-cta">Tam Bilimsel Raporu Aç →</span>
+                    </a>
+                    <a href="#deinococcus" target="_blank" rel="noopener" class="interactive-item" data-entry="deinococcus" title="Deinococcus radiodurans bilimsel inceleme dosyasını yeni sekmede aç">
+                        <div class="item-header-row">
+                            <span class="item-name">🧬 Radyasyon Bakterisi</span>
+                            <span class="new-tab-icon">↗</span>
+                        </div>
+                        <span class="item-latin">Deinococcus radiodurans</span>
+                        <span class="item-cta">Tam Bilimsel Raporu Aç →</span>
+                    </a>
+                    <a href="#voyager1" target="_blank" rel="noopener" class="interactive-item" data-entry="voyager1" title="Voyager 1 uzay sondası bilimsel dosyasını yeni sekmede aç">
+                        <div class="item-header-row">
+                            <span class="item-name">🛸 Voyager 1 Sondası</span>
+                            <span class="new-tab-icon">↗</span>
+                        </div>
+                        <span class="item-latin">NASA Yıldızlararası Görev</span>
+                        <span class="item-cta">Tam Bilimsel Raporu Aç →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. TERMOSFER (+408 km) -->
+        <section class="layer" id="thermosphere" data-alt="408000" data-zone="TERMOSFER & İYONOSFER" data-light="%100 (Kutup Işıkları)">
+            <div class="content-box">
+                <div class="layer-top-meta">
+                    <span class="badge">+85 km – +600 km</span>
+                    <span class="sci-tag">Alçak Dünya Yörüngesi • Aurora Bölgesi</span>
+                </div>
+                <h2>Termosfer & Uluslararası Uzay İstasyonu</h2>
+                <p class="layer-desc">Güneş'ten gelen yüksek enerjili X-ışınları ve UV radyasyonunun emildiği katmandır. Gaz molekülleri çok seyrek olduğu için termometre 1.500 °C'yi gösterse bile ısıyı iletecek molekül olmadığından ortam dondurucu hissedilir. Kuzey ve Güney Işıkları (Aurora) burada oluşur.</p>
+                
+                <div class="stats-strip">
+                    <div class="stat-item"><span>KİNETİK SICAKLIK</span><strong>+500 °C / +1.500 °C</strong></div>
+                    <div class="stat-item"><span>YÖRÜNGE HIZI</span><strong>7.66 km/sn (ISS)</strong></div>
+                    <div class="stat-item"><span>DOĞA OLAYI</span><strong>Aurora Borealis</strong></div>
+                </div>
+
+                <div class="organisms-title">🛰️ DETAYLI DOSYAYI YENİ SEKMEDE AÇ (_BLANK)</div>
+                <div class="organisms-grid">
+                    <a href="#iss" target="_blank" rel="noopener" class="interactive-item" data-entry="iss" title="Uluslararası Uzay İstasyonu teknik dosyasını yeni sekmede aç">
+                        <div class="item-header-row">
+                            <span class="item-name">🛰️ Uzay İstasyonu (ISS)</span>
+                            <span class="new-tab-icon">↗</span>
+                        </div>
+                        <span class="item-latin">Alçak Dünya Yörüngesi (+408 km)</span>
+                        <span class="item-cta">Tam Bilimsel Raporu Aç →</span>
+                    </a>
+                    <a href="#zinnia" target="_blank" rel="noopener" class="interactive-item" data-entry="zinnia" title="Uzayda açan ilk çiçek Zinnia dosyasını yeni sekmede aç">
+                        <div class="item-header-row">
+                            <span class="item-name">🌱 Uzayda Açan İlk Çiçek</span>
+                            <span class="new-tab-icon">↗</span>
+                        </div>
+                        <span class="item-latin">Zinnia hybrida • Veggie</span>
+                        <span class="item-cta">Tam Bilimsel Raporu Aç →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. STRATOSFER (+35 km) -->
+        <section class="layer" id="stratosphere" data-alt="35000" data-zone="STRATOSFER (OZON TABAKASI)" data-light="%98 UV Filtreli">
+            <div class="content-box">
+                <div class="layer-top-meta">
+                    <span class="badge">+12 km – +50 km</span>
+                    <span class="sci-tag">Ozon Kalkanı • Hava Olayları Yok</span>
+                </div>
+                <h2>Stratosfer & Ozon Tabakası</h2>
+                <p class="layer-desc">Dünya üzerindeki yaşamı Güneş'in ölümcül morötesi (UV-B ve UV-C) ışınlarından koruyan Ozon (O₃) tabakası bu katmandadır. Dikey hava hareketleri olmadığı için bulut oluşmaz; meteoroloji balonları ve yüksek irtifa keşif uçakları burada uçar.</p>
+                
+                <div class="stats-strip">
+                    <div class="stat-item"><span>OZON YOĞUNLUĞU</span><strong>20 - 30 km arası</strong></div>
+                    <div class="stat-item"><span>BASINÇ</span><strong>0.005 atm</strong></div>
+                    <div class="stat-item"><span>NEM ORANI</span><strong>Neredeyse Sıfır</strong></div>
+                </div>
+
+                <div class="organisms-title">🎈 DETAYLI DOSYAYI YENİ SEKMEDE AÇ (_BLANK)</div>
+                <div class="organisms-grid">
+                    <a href="#aeroplankton" target="_blank" rel="noopener" class="interactive-item" data-entry="aeroplankton" title="Stratosferik sporlar dosyasını yeni sekmede aç">
+                        <div class="item-header-row">
+                            <span class="item-name">🍄 Yüksek İrtifa Sporları</span>
+                            <span class="new-tab-icon">↗</span>
+                        </div>
+                        <span class="item-latin">Bacillus & Penicillium</span>
+                        <span class="item-cta">Tam Bilimsel Raporu Aç →</span>
+                    </a>
+                    <a href="#ruppell" target="_blank" rel="noopener" class="interactive-item" data-entry="ruppell" title="Rüppell Akbabası dosyasını yeni sekmede aç">
+                        <div class="item-header-row">
+                            <span class="item-name">🦅 Rüppell Akbabası</span>
+                            <span class="new-tab-icon">↗</span>
+                        </div>
+                        <span class="item-latin">Gyps rueppellii (11.3 km)</span>
+                        <span class="item-cta">Tam Bilimsel Raporu Aç →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. TROPOSFER & EVEREST (+8.848 m) -->
+        <section class="layer" id="troposphere" data-alt="8848" data-zone="TROPOSFER (HAVA OLAYLARI KATMANI)" data-light="%95 Güneş Işığı">
+            <div class="content-box">
+                <div class="layer-top-meta">
+                    <span class="badge">+8.848 m</span>
+                    <span class="sci-tag">Atmosfer Kütlesinin %75'i • Everest Zirvesi</span>
+                </div>
+                <h2>Troposfer & Everest Zirvesi</h2>
+                <p class="layer-desc">Yağmur, kar, rüzgar ve fırtınaların tamamının gerçekleştiği katmandır. Yükseldikçe her 1.000 metrede sıcaklık ortalama 6.5 °C düşer. 8.000 metrenin üzeri dağcılıkta "Ölüm Bölgesi" olarak adlandırılır.</p>
+                
+                <div class="stats-strip">
+                    <div class="stat-item"><span>EVEREST BASINCI</span><strong>0.33 atm (%33 O₂)</strong></div>
+                    <div class="stat-item"><span>ZİRVE SICAKLIĞI</span><strong>-36 °C (Kışın -60 °C)</strong></div>
+                    <div class="stat-item"><span>RÜZGAR HIZI</span><strong>280 km/saat'e kadar</strong></div>
+                </div>
+
+                <div class="organisms-title">🏔️ DETAYLI DOSYAYI YENİ SEKMEDE AÇ (_BLANK)</div>
+                <div class="organisms-grid">
+                    <a href="#hintkazi" target="_blank" rel="noopener" class="interactive-item" data-entry="hintkazi" title="Hint Kazı dosyasını yeni sekmede aç">
+                        <div class="item-header-row">
+                            <span class="item-name">🦆 Hint Kazı</span>
+                            <span class="new-tab-icon">↗</span>
+                        </div>
+                        <span class="item-latin">Anser indicus (8.800m)</span>
+                        <span class="item-cta">Tam Bilimsel Raporu Aç →</span>
+                    </a>
+                    <a href="#everestorumcegi" target="_blank" rel="noopener" class="interactive-item" data-entry="everestorumcegi" title="Everest Örümceği dosyasını yeni sekmede aç">
+                        <div class="item-header-row">
+                            <span class="item-name">🕷️ Everest Örümceği</span>
+                            <span class="new-tab-icon">↗</span>
+                        </div>
+                        <span class="item-latin">Euophrys omnisuperstes</span>
+                        <span class="item-cta">Tam Bilimsel Raporu Aç →</span>
+                    </a>
+                    <a href="#karleopari" target="_blank" rel="noopener" class="interactive-item" data-entry="karleopari" title="Kar Leoparı dosyasını yeni sekmede aç">
+                        <div class="item-header-row">
+                            <span class="item-name">🐆 Kar Leoparı</span>
+                            <span class="new-tab-icon">↗</span>
+                        </div>
+                        <span class="item-latin">Panthera uncia (5.800m)</span>
+                        <span class="item-cta">Tam Bilimsel Raporu Aç →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. BAŞLANGIÇ: DENİZ SEVİYESİ (0 METRE) -->
+        <section class="layer sea-surface-layer" id="sea-level" data-alt="0" data-zone="DENİZ SEVİYESİ (REFERANS NOKTASI)" data-light="%100 Güneş">
+            <div class="horizon-guide">
+                <span class="scroll-hint up">↑ YUKARI KAYDIR: ATMOSFER & DERİN UZAYA ÇIK</span>
+                <h1>Dikey Evren: 0 Metre</h1>
+                <p>Yeryüzündeki tüm yükseklik ve derinlik ölçümlerinin başlangıç noktası (1.00 atm basınç). Dünya yüzeyinin %71'ini kaplayan okyanuslar, gezegendeki yaşam alanının %99'unu oluşturur.</p>
+                <span class="scroll-hint down">↓ AŞAĞI KAYDIR: OKYANUSUN DERİNLERİNE DAL</span>
+            </div>
+            <div class="water-line"></div>
+        </section>
+
+        <!-- 6. EPİPELAJİK KUŞAK / GÜNEŞ IŞIĞI KUŞAĞI (0m - -200m) -->
+        <section class="layer" id="epipelagic" data-alt="-100" data-zone="EPİPELAJİK (GÜNEŞ IŞIĞI KUŞAĞI)" data-light="%45 - %1 Güneş Işığı">
+            <div class="content-box">
+                <div class="layer-top-meta">
+                    <span class="badge">0 m – -200 m</span>
+                    <span class="sci-tag">Fotik Bölge • Fotosentez Sınırı</span>
+                </div>
+                <h2>Epipelajik (Güneş Işığı) Kuşağı</h2>
+                <p class="layer-desc">Güneş ışığının fotosentez yapmaya yetecek kadar nüfuz ettiği tek okyanus katmanıdır. Dünyadaki oksijenin yaklaşık %50'sini üreten fitoplanktonlar ve bilinen deniz canlılarının %90'ı bu kuşakta yaşar.</p>
+                
+                <div class="stats-strip">
+                    <div class="stat-item"><span>SU BASINCI</span><strong>1 – 21 atm</strong></div>
+                    <div class="stat-item"><span>SICAKLIK</span><strong>+2 °C – +28 °C</strong></div>
+                    <div class="stat-item"><span>OKSİJEN ÜRETİMİ</span><strong>Küresel O₂'nin %50'si</strong></div>
+                </div>
+
+                <div class="organisms-title">🐬 DETAYLI DOSYAYI YENİ SEKMEDE AÇ (_BLANK)</div>
+                <div class="organisms-grid">
+                    <a href="#mavibalina" target="_blank" rel="noopener" class="interactive-item" data-entry="mavibalina" title="Mavi Balina dosyasını yeni sekmede aç">
+                        <div class="item-header-row">
+                            <span class="item-name">🐋 Mavi Balina</span>
+                            <span class="new-tab-icon">↗</span>
+                        </div>
+                        <span class="item-latin">Balaenoptera musculus</span>
+                        <span class="item-cta">Tam Bilimsel Raporu Aç →</span>
+                    </a>
+                    <a href="#fitoplankton" target="_blank" rel="noopener" class="interactive-item" data-entry="fitoplankton" title="Fitoplankton dosyasını yeni sekmede aç">
+                        <div class="item-header-row">
+                            <span class="item-name">🦠 Fitoplankton</span>
+                            <span class="new-tab-icon">↗</span>
+                        </div>
+                        <span class="item-latin">Prochlorococcus marinus</span>
+                        <span class="item-cta">Tam Bilimsel Raporu Aç →</span>
+                    </a>
+                    <a href="#buyukbeyaz" target="_blank" rel="noopener" class="interactive-item" data-entry="buyukbeyaz" title="Büyük Beyaz Köpekbalığı dosyasını yeni sekmede aç">
+                        <div class="item-header-row">
+                            <span class="item-name">🦈 Büyük Beyaz Köpekbalığı</span>
+                            <span class="new-tab-icon">↗</span>
+                        </div>
+                        <span class="item-latin">Carcharodon carcharias</span>
+                        <span class="item-cta">Tam Bilimsel Raporu Aç →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. MEZOPELAJİK KUŞAK / ALACAKARANLIK KUŞAĞI (-200m - -1.000m) -->
+        <section class="layer" id="mesopelagic" data-alt="-600" data-zone="MEZOPELAJİK (ALACAKARANLIK KUŞAĞI)" data-light="%0.1 (Loş Mavi Işık)">
+            <div class="content-box">
+                <div class="layer-top-meta">
+                    <span class="badge">-200 m – -1.000 m</span>
+                    <span class="sci-tag">Termoklin Bölgesi • Biyolüminesans Başlangıcı</span>
+                </div>
+                <h2>Mezopelajik (Alacakaranlık) Kuşağı</h2>
+                <p class="layer-desc">Güneş ışığının %99'u bu derinlikte emilmiştir. Sıcaklığın hızla düştüğü "Termoklin" tabakası buradadır. Canlıların %90'ı avlanmak, gizlenmek veya eş bulmak için vücutlarında kimyasal ışık (biyolüminesans) üretir.</p>
+                
+                <div class="stats-strip">
+                    <div class="stat-item"><span>SU BASINCI</span><strong>21 – 101 atm</strong></div>
+                    <div class="stat-item"><span>SICAKLIK</span><strong>+4 °C – +10 °C</strong></div>
+                    <div class="stat-item"><span>BİYOLÜMİNESANS</span><strong>Canlıların %90'ında</strong></div>
+                </div>
+
+                <div class="organisms-title">🦑 DETAYLI DOSYAYI YENİ SEKMEDE AÇ (_BLANK)</div>
+                <div class="organisms-grid">
+                    <a href="#devmurekkep" target="_blank" rel="noopener" class="interactive-item" data-entry="devmurekkep" title="Dev Mürekkep Balığı dosyasını yeni sekmede aç">
+                        <div class="item-header-row">
+                            <span class="item-name">🦑 Dev Mürekkep Balığı</span>
+                            <span class="new-tab-icon">↗</span>
+                        </div>
+                        <span class="item-latin">Architeuthis dux (13m)</span>
+                        <span class="item-cta">Tam Bilimsel Raporu Aç →</span>
+                    </a>
+                    <a href="#lanternfish" target="_blank" rel="noopener" class="interactive-item" data-entry="lanternfish" title="Işıklı Fener Balığı dosyasını yeni sekmede aç">
+                        <div class="item-header-row">
+                            <span class="item-name">🐟 Işıklı Fener Balığı</span>
+                            <span class="new-tab-icon">↗</span>
+                        </div>
+                        <span class="item-latin">Myctophum punctatum</span>
+                        <span class="item-cta">Tam Bilimsel Raporu Aç →</span>
+                    </a>
+                    <a href="#cammurekkep" target="_blank" rel="noopener" class="interactive-item" data-entry="cammurekkep" title="Cam Mürekkep Balığı dosyasını yeni sekmede aç">
+                        <div class="item-header-row">
+                            <span class="item-name">🪼 Cam Mürekkep Balığı</span>
+                            <span class="new-tab-icon">↗</span>
+                        </div>
+                        <span class="item-latin">Teuthowenia pellucida</span>
+                        <span class="item-cta">Tam Bilimsel Raporu Aç →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. BATİPELAJİK KUŞAK / GECE YARISI KUŞAĞI (-1.000m - -4.000m) -->
+        <section class="layer" id="bathypelagic" data-alt="-2500" data-zone="BATİPELAJİK (GECE YARISI KUŞAĞI)" data-light="%0 (Zifiri Karanlık)">
+            <div class="content-box">
+                <div class="layer-top-meta">
+                    <span class="badge">-1.000 m – -4.000 m</span>
+                    <span class="sci-tag">Afotik Bölge • Titanic Batığı (-3.800m)</span>
+                </div>
+                <h2>Batipelajik (Gece Yarısı) Kuşağı</h2>
+                <p class="layer-desc">Güneş ışığının hiçbir zaman ulaşmadığı zifiri karanlık bölge. Besin kıt olduğu için canlılar enerji tasarrufu modundadır; kasları yumuşaktır ve avlarını pusuya düşürerek yakalarlar. RMS Titanic batığı 3.800 metrede bu katmanın tabanındadır.</p>
+                
+                <div class="stats-strip">
+                    <div class="stat-item"><span>SU BASINCI</span><strong>101 – 401 atm</strong></div>
+                    <div class="stat-item"><span>SICAKLIK</span><strong>Sabit +2 °C – +4 °C</strong></div>
+                    <div class="stat-item"><span>GÜNEŞ IŞIĞI</span><strong>Tamamen Sıfır</strong></div>
+                </div>
+
+                <div class="organisms-title">🐡 DETAYLI DOSYAYI YENİ SEKMEDE AÇ (_BLANK)</div>
+                <div class="organisms-grid">
+                    <a href="#anglerfish" target="_blank" rel="noopener" class="interactive-item" data-entry="anglerfish" title="Kara Şeytan Fener Balığı dosyasını yeni sekmede aç">
+                        <div class="item-header-row">
+                            <span class="item-name">🐡 Kara Şeytan Fener Balığı</span>
+                            <span class="new-tab-icon">↗</span>
+                        </div>
+                        <span class="item-latin">Melanocetus johnsonii</span>
+                        <span class="item-cta">Tam Bilimsel Raporu Aç →</span>
+                    </a>
+                    <a href="#vampirmurekkep" target="_blank" rel="noopener" class="interactive-item" data-entry="vampirmurekkep" title="Vampir Mürekkep Balığı dosyasını yeni sekmede aç">
+                        <div class="item-header-row">
+                            <span class="item-name">🦇 Vampir Mürekkep Balığı</span>
+                            <span class="new-tab-icon">↗</span>
+                        </div>
+                        <span class="item-latin">Vampyroteuthis infernalis</span>
+                        <span class="item-cta">Tam Bilimsel Raporu Aç →</span>
+                    </a>
+                    <a href="#kasalot" target="_blank" rel="noopener" class="interactive-item" data-entry="kasalot" title="İspermeçet Balinası dosyasını yeni sekmede aç">
+                        <div class="item-header-row">
+                            <span class="item-name">🐳 İspermeçet Balinası</span>
+                            <span class="new-tab-icon">↗</span>
+                        </div>
+                        <span class="item-latin">Physeter macrocephalus</span>
+                        <span class="item-cta">Tam Bilimsel Raporu Aç →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. ABİSOPELAJİK KUŞAK / ABİSAL DÜZLÜKLER (-4.000m - -6.000m) -->
+        <section class="layer" id="abyssopelagic" data-alt="-4500" data-zone="ABİSOPELAJİK (ABİSAL DÜZLÜKLER)" data-light="%0 (Donma Noktasına Yakın)">
+            <div class="content-box">
+                <div class="layer-top-meta">
+                    <span class="badge">-4.000 m – -6.000 m</span>
+                    <span class="sci-tag">Okyanus Tabanının %83'ü • Hidrotermal Bacalar</span>
+                </div>
+                <h2>Abisopelajik (Abisal) Kuşak</h2>
+                <p class="layer-desc">Yunanca "dipsiz" anlamına gelen Abyssos kelimesinden türemiştir. Okyanus tabanının büyük bölümünü kaplayan bu uçsuz bucaksız çamur düzlüklerinde basınç ezicidir. Yaşam, yukarıdan dökülen organik kalıntılara ve yer kabuğundan fışkıran hidrotermal bacalara bağlıdır.</p>
+                
+                <div class="stats-strip">
+                    <div class="stat-item"><span>SU BASINCI</span><strong>401 – 601 atm</strong></div>
+                    <div class="stat-item"><span>SICAKLIK</span><strong>+1 °C – +2 °C</strong></div>
+                    <div class="stat-item"><span>BESİN KAYNAĞI</span><strong>Kemosentez & Deniz Karı</strong></div>
+                </div>
+
+                <div class="organisms-title">🐙 DETAYLI DOSYAYI YENİ SEKMEDE AÇ (_BLANK)</div>
+                <div class="organisms-grid">
+                    <a href="#dumbo" target="_blank" rel="noopener" class="interactive-item" data-entry="dumbo" title="Dumbo Ahtapotu dosyasını yeni sekmede aç">
+                        <div class="item-header-row">
+                            <span class="item-name">🐙 Dumbo Ahtapotu</span>
+                            <span class="new-tab-icon">↗</span>
+                        </div>
+                        <span class="item-latin">Grimpoteuthis bathynectes</span>
+                        <span class="item-cta">Tam Bilimsel Raporu Aç →</span>
+                    </a>
+                    <a href="#tupsolucani" target="_blank" rel="noopener" class="interactive-item" data-entry="tupsolucani" title="Dev Tüp Solucanı dosyasını yeni sekmede aç">
+                        <div class="item-header-row">
+                            <span class="item-name">🪱 Dev Tüp Solucanı</span>
+                            <span class="new-tab-icon">↗</span>
+                        </div>
+                        <span class="item-latin">Riftia pachyptila</span>
+                        <span class="item-cta">Tam Bilimsel Raporu Aç →</span>
+                    </a>
+                    <a href="#tripod" target="_blank" rel="noopener" class="interactive-item" data-entry="tripod" title="Tripod Balığı dosyasını yeni sekmede aç">
+                        <div class="item-header-row">
+                            <span class="item-name">🐟 Tripod Balığı</span>
+                            <span class="new-tab-icon">↗</span>
+                        </div>
+                        <span class="item-latin">Bathypterois grallator</span>
+                        <span class="item-cta">Tam Bilimsel Raporu Aç →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. HADALPELAJİK KUŞAK / MARİANA ÇUKURU (-6.000m - -10.994m) -->
+        <section class="layer" id="hadalpelagic" data-alt="-10994" data-zone="HADALPELAJİK (MARİANA ÇUKURU)" data-light="%0 (1.086 atm Ezici Basınç)">
+            <div class="content-box">
+                <div class="layer-top-meta">
+                    <span class="badge">-6.000 m – -10.994 m</span>
+                    <span class="sci-tag">Challenger Deep • Tektonik Dalma-Batma Zonu</span>
+                </div>
+                <h2>Hadal Kuşak & Mariana Çukuru</h2>
+                <p class="layer-desc">Adını yeraltı tanrısı Hades'ten alan bu kuşak, tektonik plakaların birbirinin altına daldığı V şeklindeki okyanus hendeklerinden oluşur. Challenger Deep noktasındaki basınç santimetrekare başına 1.1 tondur; standart bir denizaltıyı kağıt gibi ezebilir.</p>
+                
+                <div class="stats-strip">
+                    <div class="stat-item"><span>MAKSİMUM BASINÇ</span><strong>1.086 atm (1.1 Ton/cm²)</strong></div>
+                    <div class="stat-item"><span>SICAKLIK</span><strong>+1 °C – +4 °C</strong></div>
+                    <div class="stat-item"><span>DERİNLİK REKORU</span><strong>10.994 m (Challenger Deep)</strong></div>
+                </div>
+
+                <div class="organisms-title">🐟 DETAYLI DOSYAYI YENİ SEKMEDE AÇ (_BLANK)</div>
+                <div class="organisms-grid">
+                    <a href="#snailfish" target="_blank" rel="noopener" class="interactive-item" data-entry="snailfish" title="Mariana Salyangoz Balığı dosyasını yeni sekmede aç">
+                        <div class="item-header-row">
+                            <span class="item-name">🐟 Mariana Salyangoz Balığı</span>
+                            <span class="new-tab-icon">↗</span>
+                        </div>
+                        <span class="item-latin">Pseudoliparis swirei</span>
+                        <span class="item-cta">Tam Bilimsel Raporu Aç →</span>
+                    </a>
+                    <a href="#amfipod" target="_blank" rel="noopener" class="interactive-item" data-entry="amfipod" title="Süper Dev Amfipod dosyasını yeni sekmede aç">
+                        <div class="item-header-row">
+                            <span class="item-name">🦐 Süper Dev Amfipod</span>
+                            <span class="new-tab-icon">↗</span>
+                        </div>
+                        <span class="item-latin">Alicella gigantea</span>
+                        <span class="item-cta">Tam Bilimsel Raporu Aç →</span>
+                    </a>
+                    <a href="#ksenofiyor" target="_blank" rel="noopener" class="interactive-item" data-entry="ksenofiyor" title="Ksenofiyor dev tek hücreli dosyasını yeni sekmede aç">
+                        <div class="item-header-row">
+                            <span class="item-name">🧫 Ksenofiyor (Dev Hücre)</span>
+                            <span class="new-tab-icon">↗</span>
+                        </div>
+                        <span class="item-latin">Xenophyophorea</span>
+                        <span class="item-cta">Tam Bilimsel Raporu Aç →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Arama Motorları ve Erişilebilirlik İçin Tam Metin Bilimsel Dizin -->
+    <footer class="seo-archive-footer" aria-label="Bilimsel Türler ve Keşifler Dizini">
+        <h2>📚 Dikey Evren Bilimsel Ansiklopedi Dizini</h2>
+        <p>Mariana Çukuru'ndan yıldızlararası uzaya kadar incelenen 25 ekstrem tür ve uzay aracının özet bilimsel kayıtları arama motoru indekslemesi ve hızlı erişim için aşağıda listelenmiştir.</p>
+        <details>
+            <summary>Tüm Bilimsel Kayıtların Tam Metin Dizinini Göster (25 Kayıt)</summary>
+            <div class="seo-archive-list" id="seo-index-container"></div>
+        </details>
+    </footer>
+
+    <script>
+        // KAPSAMLI BİLİMSEL VERİTABANI (YENİ SEKMEDE _BLANK İLE AÇILACAK DETAY SAYFALARI + SEO DİZİNİ)
+        const encyclopediaDB = {
+            'tardigrad': {
+                icon: '🦠',
+                title: 'Tardigrad (Su Ayısı)',
+                latin: 'Hypsibius exemplaris',
+                zone: 'Ekzosfer & Yıldızlararası Uzay (+100.000 km)',
+                badge: 'EKSTREMOFİL MİKROORGANİZMA',
+                accent: '#38bdf8',
+                bg: '#040814',
+                metrics: [
+                    { label: 'Ortalama Boyut', val: '0.3 – 0.5 mm (8 Bacaklı)' },
+                    { label: 'Sıcaklık Dayanımı', val: '-272 °C ile +151 °C arası' },
+                    { label: 'Basınç Dayanımı', val: '6.000 atm (Mariana\'nın 6 katı)' },
+                    { label: 'Radyasyon Direnci', val: '5.000 Gray (İnsanın 1.000 katı)' }
+                ],
+                overview: 'Tardigradlar, Dünya üzerindeki en zorlu koşullara dayanabilen mikroskobik omurgasızlardır. 2007 yılında Avrupa Uzay Ajansı\'nın (ESA) FOTON-M3 uzay aracıyla düşük Dünya yörüngesine gönderilmiş ve 10 gün boyunca doğrudan uzay vakumuna, kozmik ışınlara ve filtre edilmemiş morötesi (UV) güneş radyasyonuna maruz bırakılmışlardır. Görev sonunda Dünya\'ya döndürülen bireylerin büyük bölümü yeniden suyla buluştuğunda canlanmış ve sağlıklı yavrular üretmiştir.',
+                anatomy: 'Vücutları 4 segmentten ve uçlarında pençeler bulunan 8 kısa bacaktan oluşur. Sinir sistemleri gelişmiştir ve göz lekeleriyle ışığı algılayabilirler. Stilet adı verilen iğne benzeri ağız yapılarıyla yosun hücrelerini delerek beslenirler.',
+                adaptation: 'Çevresel koşullar ölümcül hale geldiğinde metabolizmalarını normal hızının %0.01\'ine düşürerek "Kriptobiyoz" (Tun hali) evresine girerler. Vücutlarındaki suyun %97\'sini dışarı atıp büzüşürler ve hücre zarlarını korumak için trehaloz şekeri salgılarlar. Ayrıca yalnızca tardigradlarda bulunan Dsup (Damage suppressor) proteini, DNA sarmalını sararak uzay radyasyonunun yol açtığı kırılmaları engeller.',
+                discovery: 'İlk kez 1773 yılında Alman zoolog Johann August Ephraim Goeze tarafından tanımlanmış ve yavaş yürüyüşleri nedeniyle "Küçük Su Ayısı" adı verilmiştir.'
+            },
+            'deinococcus': {
+                icon: '🧬',
+                title: 'Deinococcus radiodurans',
+                latin: 'Deinococcus radiodurans (Radyasyon Şampiyonu)',
+                zone: 'Ekzosfer & Düşük Dünya Yörüngesi (+400 – +100.000 km)',
+                badge: 'POLİ-EKSTREMOFİL BAKTERİ',
+                accent: '#a855f7',
+                bg: '#080514',
+                metrics: [
+                    { label: 'Hücre Çapı', val: '1.5 – 3.5 Mikrometre' },
+                    { label: 'Radyasyon Eşiği', val: '15.000 Gray (Ölümcül dozun 3.000 katı)' },
+                    { label: 'Uzay Deneyi', val: 'ISS Dış Yüzeyinde 3 Yıl Sağkalım' },
+                    { label: 'Genom Yapısı', val: '4 ile 10 Kopya Kromozom' }
+                ],
+                overview: 'Guinness Rekorlar Kitabı\'na "Dünyanın En Dayanıklı Bakterisi" olarak giren Deinococcus radiodurans; aşırı radyasyon, kuraklık, vakum ve asidik ortamlarda hayatta kalabilir. Japonya\'nın Tanpopo uzay görevi kapsamında Uluslararası Uzay İstasyonu\'nun dış paneline yerleştirilen bakteri kolonileri, hiçbir koruma kalkanı olmadan 3 yıl boyunca uzay boşluğunda canlı kalmayı başarmıştır.',
+                anatomy: 'Kırmızımsı-pembe pigmentli (deinoksantin), küresel (kok) yapıda ve genellikle dörtlü gruplar (tetrad) halinde bölünen Gram-pozitif bir bakteridir. Kalın ve çok katmanlı hücre duvarı fiziksel bariyer sağlar.',
+                adaptation: 'Yüksek dozda iyonlaştırıcı radyasyon bakterinin DNA\'sını yüzlerce küçük parçaya ayırır. Ancak D. radiodurans, genomunun 4 ila 10 tam kopyasını halka şeklinde paketlenmiş halde saklar. Radyasyon durduktan sonraki 12 ila 24 saat içinde sağlam kopyaları şablon olarak kullanarak parçalanmış DNA zincirlerini tek bir hata bile yapmadan yeniden birleştirir.',
+                discovery: '1956 yılında Oregon Tarım Deney İstasyonu\'nda, gama radyasyonu ile sterilize edilmeye çalışılan konserve et kutularının bozulması üzerine Arthur W. Anderson tarafından keşfedilmiştir.'
+            },
+            'voyager1': {
+                icon: '🛸',
+                title: 'Voyager 1 Uzay Sondası',
+                latin: 'NASA • Yıldızlararası Keşif Aracı',
+                zone: 'Yıldızlararası Uzay (24+ Milyar km Mesafe)',
+                badge: 'İNSANLIĞIN EN UZAK ELÇİSİ',
+                accent: '#f59e0b',
+                bg: '#090704',
+                metrics: [
+                    { label: 'Fırlatma Tarihi', val: '5 Eylül 1977 (Cape Canaveral)' },
+                    { label: 'Hızı', val: '17 km/sn (61.200 km/saat)' },
+                    { label: 'Sinyal Süresi', val: 'Dünya\'ya ~22.5 Saat (Tek Yön)' },
+                    { label: 'Güç Kaynağı', val: '3x Plütonyum-238 RTG' }
+                ],
+                overview: '5 Eylül 1977\'de fırlatılan Voyager 1, Jüpiter ve Satürn sistemlerini ayrıntılı olarak görüntüledikten sonra Güneş Sistemi dışına yöneldi. 25 Ağustos 2012 tarihinde Güneş\'in manyetik rüzgarlarının sona erdiği Heliopause sınırını geçerek yıldızlararası uzaya (Interstellar Space) ulaşan ilk insan yapımı araç unvanını aldı.',
+                anatomy: '722 kilogram ağırlığındaki sonda; 3.7 metre çapında yüksek kazançlı parabolik antene, manyetometrelere, kozmik ışın dedektörlerine ve gövdesine monte edilmiş altın kaplama bakır bir fonograf plağına (Voyager Golden Record) sahiptir.',
+                adaptation: 'Güneş\'ten çok uzakta olduğu için güneş panelleri işlevsizdir. Enerjisini Plütonyum-238 izotopunun radyoaktif bozunmasından açığa çıkan ısıyı elektriğe dönüştüren üç adet Radyoizotop Termoelektrik Jeneratör (RTG) ile sağlar. Yakıt azaldıkça mühendisler ısıtıcıları ve bilimsel cihazları sırayla kapatarak ömrünü uzatmaktadır.',
+                discovery: '14 Şubat 1990\'da 6 milyar km uzaklıktan Dünya\'nın fotoğrafını çekerek Carl Sagan\'ın "Soluk Mavi Nokta" (Pale Blue Dot) konuşmasına ilham vermiştir.'
+            },
+            'iss': {
+                icon: '🛰️',
+                title: 'Uluslararası Uzay İstasyonu (ISS)',
+                latin: 'Alçak Dünya Yörüngesi (+408 km İrtifa)',
+                zone: 'Termosfer & İyonosfer (+408 km)',
+                badge: 'YÖRÜNGE BİLİM LABORATUVARI',
+                accent: '#38bdf8',
+                bg: '#060d1f',
+                metrics: [
+                    { label: 'Yörünge Hızı', val: '27.600 km/saat (7.66 km/sn)' },
+                    { label: 'Dünya Turu', val: '90 Dakika (Günde 16 Tur)' },
+                    { label: 'Boyut & Kütle', val: '109m Genişlik • 420 Ton' },
+                    { label: 'Yaşam Desteği', val: '%98 Su Geri Dönüşümü' }
+                ],
+                overview: 'NASA, Roscosmos, ESA, JAXA ve CSA uzay ajanslarının ortak projesi olan ISS, insanlığın uzaydaki kalıcı araştırma üssüdür. Termosfer katmanında yer almasına rağmen çok seyrek de olsa atmosfer molekülleriyle sürtündüğü için irtifasını korumak amacıyla düzenli olarak iticilerle yukarı yükseltilir.',
+                anatomy: 'Bir futbol sahası büyüklüğündeki istasyon; basınçlı yaşam modülleri, 16 dev güneş paneli kanadı, termal radyatörler ve Canadarm2 robotik kolundan oluşur.',
+                adaptation: 'Mikro yerçekimi (serbest düşüş) ortamında astronotların kalp-damar sistemi, kemik yoğunluğu ve bağışıklık tepkileri değişir. İstasyonun kapalı döngü yaşam destek sistemi (ECLSS), kabin havasındaki nemi, teri ve idrarı arıtarak içme suyuna dönüştürür ve suyu elektroliz ederek oksijen üretir.',
+                discovery: 'İlk modülü Zarya 1998 yılında fırlatılmış, Kasım 2000\'den bu yana ise kesintisiz olarak insanlı mürettebata ev sahipliği yapmaktadır.'
+            },
+            'zinnia': {
+                icon: '🌱',
+                title: 'Uzayda Açan İlk Çiçek: Zinnia',
+                latin: 'Zinnia hybrida • NASA Veggie Sistemi',
+                zone: 'Termosfer / ISS Yörünge Serası (+408 km)',
+                badge: 'ASTROBOTANİK & UZAY TARIMI',
+                accent: '#4ade80',
+                bg: '#04120c',
+                metrics: [
+                    { label: 'Yetiştirme Ortamı', val: 'NASA Veggie Bitki Odası' },
+                    { label: 'Işık Spektrumu', val: 'Kırmızı, Mavi ve Yeşil LED' },
+                    { label: 'Çiçeklenme Tarihi', val: '16 Ocak 2016 (Astronot Scott Kelly)' },
+                    { label: 'Hedef', val: 'Mars Yolculuklarında Besin Üretimi' }
+                ],
+                overview: 'Uzun süreli Ay ve Mars görevlerinde astronotların kendi taze gıdalarını yetiştirebilmesi için ISS\'de kurulan Veggie serasında 2016 yılında Zinnia bitkisi başarıyla büyütülüp çiçek açtırıldı. Zinnia, maruldan daha hassas büyüme koşulları gerektirdiği için domates ve biber gibi meyveli bitkilere geçişte kritik bir test modeli oldu.',
+                anatomy: 'Kökleri, su ve gübreyi tutan kil bazlı özel bitki yastıklarına (plant pillows) yerleştirilmiştir. Yerçekimi olmadığı için su damlacıkları toprağa süzülmez; bu nedenle kök bölgesine kontrollü enjeksiyon yapılır.',
+                adaptation: 'Dünya\'da bitkiler köklerini aşağı (gravitropizma), gövdelerini yukarı yönlendirir. Yerçekimsiz ortamda bu duyuyu kaybeden Zinnia, yönünü bulmak için tamamen tepesindeki LED ışık bankasına yönelir (fototropizma) ve kabin fanlarının oluşturduğu hava akımıyla gövdesini güçlendirir.',
+                discovery: 'Deney sırasında yüksek nem nedeniyle bitkilerde küf oluşmuş, astronot Scott Kelly fan hızını artırarak bitkileri kurtarmış ve çiçek açmasını sağlamıştır.'
+            },
+            'aeroplankton': {
+                icon: '🍄',
+                title: 'Stratosferik Bakteri ve Mantar Sporları',
+                latin: 'Bacillus & Penicillium türleri (Aeroplankton)',
+                zone: 'Stratosfer (+20 km – +40 km)',
+                badge: 'ATMOSFERİK BİYO-AEROSOLLER',
+                accent: '#818cf8',
+                bg: '#07091c',
+                metrics: [
+                    { label: 'Tespit İrtifası', val: '20 km – 41 km Arası' },
+                    { label: 'Ortam Basıncı', val: '0.005 atm (Deniz seviyesinin %0.5\'i)' },
+                    { label: 'UV Radyasyonu', val: 'Ozon Tabakası Üstü Yüksek UV' },
+                    { label: 'Taşınma Mekanizması', val: 'Kümülonimbus Fırtınaları & Volkanlar' }
+                ],
+                overview: 'Uzun yıllar boyunca stratosferin tamamen steril olduğu düşünülüyordu. Ancak yüksek irtifa araştırma balonları ve NASA\'nın özel hava örnekleme uçaklarıyla 40 kilometre yükseklikten alınan örneklerde canlı bakteri ve mantar sporları tespit edildi. Bu bulgu, yaşamın gezegenler arası taşınabilme (Panspermia) sınırlarını anlamak açısından büyük önem taşır.',
+                anatomy: 'Genellikle 1 ila 10 mikrometre boyutunda tek hücreli bakteriler veya kalın kabuklu spor yapılarıdır. Rüzgar akımlarıyla binlerce kilometre kıtalararası yolculuk yapabilirler.',
+                adaptation: 'Hücre duvarlarında bulunan yoğun melanin pigmentleri, güneşin yüksek enerjili morötesi ışınlarını emerek DNA hasarını önler. Ayrıca "endospor" formuna geçerek sıfırın altında 50 derece soğukta ve aşırı kuraklıkta yıllarca uyku halinde kalabilirler.',
+                discovery: '2001 ve 2005 yıllarında Hindistan Uzay Araştırma Örgütü (ISRO) tarafından 41 km yüksekliğe gönderilen kriyojenik balonlarla ilk kez stratosferik mikroorganizmalar izole edilmiştir.'
+            },
+            'ruppell': {
+                icon: '🦅',
+                title: 'Rüppell Akbabası (Uçuş İrtifa Rekortmeni)',
+                latin: 'Gyps rueppellii • 11.300 Metre',
+                zone: 'Alt Stratosfer Sınırı (+11.300 m)',
+                badge: 'EN YÜKSEKTEN UÇAN KUŞ TÜRÜ',
+                accent: '#fbbf24',
+                bg: '#120e05',
+                metrics: [
+                    { label: 'Maksimum İrtifa', val: '11.300 Metre (37.000 Feet)' },
+                    { label: 'Kanat Açıklığı', val: '2.3 – 2.5 Metre' },
+                    { label: 'Ortam Sıcaklığı', val: '-56 °C (11 km İrtifada)' },
+                    { label: 'Yaşam Alanı', val: 'Orta ve Doğu Afrika Savanları' }
+                ],
+                overview: 'Rüppell Akbabası, dünya tarihinde belgelenmiş en yüksek irtifada uçan kuş türüdür. 29 Kasım 1973 tarihinde Fildişi Sahili\'nin Abidjan kenti üzerinde 11.300 metre yükseklikte seyreden bir ticari yolcu uçağının motoruna çarpması sonucu bu olağanüstü irtifaya çıkabildiği bilimsel olarak kanıtlanmıştır.',
+                anatomy: '7-9 kilogram ağırlığında, geniş ve uzun kanatlı bir süzülme ustasıdır. Kuşların akciğerlerinde hava tek yönlü aktığı için her nefeste memelilere kıyasla çok daha yüksek gaz değişim verimliliği sağlarlar.',
+                adaptation: '11 kilometre yükseklikte atmosferdeki oksijen miktarı deniz seviyesinin yalnızca %25\'idir; bu durum insanı saniyeler içinde bilincini kaybettirir. Rüppell Akbabası ise kanındaki "Hemoglobin Alfa-D" alt biriminde gerçekleşen özel bir genetik mutasyon sayesinde çok düşük oksijen basıncında bile oksijeni hemoglobine yüksek afiniteyle bağlayabilir.',
+                discovery: 'Adını 19. yüzyılda Kuzeydoğu Afrika\'da araştırmalar yapan Alman doğa bilimci Eduard Rüppell\'den almıştır.'
+            },
+            'hintkazi': {
+                icon: '🦆',
+                title: 'Hint Kazı (Bar-headed Goose)',
+                latin: 'Anser indicus • Himalaya Göçmeni',
+                zone: 'Yüksek Troposfer (+8.800 m)',
+                badge: 'HİMALAYALARI AŞAN GÖÇMEN',
+                accent: '#60a5fa',
+                bg: '#060f1e',
+                metrics: [
+                    { label: 'Göç İrtifası', val: '7.000 – 8.800 Metre' },
+                    { label: 'Uçuş Süresi', val: '8 Saatte Himalaya Geçişi' },
+                    { label: 'Kalp Atış Hızı', val: 'Dakikada ~500 Vuruş (Uçuşta)' },
+                    { label: 'Oksijen Verimi', val: 'İnsandan 3 Kat Fazla Kılcal Damar' }
+                ],
+                overview: 'Orta Asya\'daki üreme alanları ile Hindistan\'daki kışlama bölgeleri arasında her yıl göç eden Hint Kazları, dünyanın en yüksek sıradağları olan Himalayaların üzerinden uçar. Rüzgar akımlarından yararlanmak yerine kendi kanat güçleriyle saatte 80 km hızla tırmanarak Everest zirvesi seviyesine ulaşabilirler.',
+                anatomy: 'Başının arkasındaki iki siyah şeritten adını alır. Geniş kanat açıklığı (1.4 - 1.6 m) ince ve seyrek havada bile kaldırma kuvveti üretmesine olanak tanır.',
+                adaptation: 'Uçuş kaslarındaki mitokondriler, oksijeni en hızlı kullanabilmek için hücre zarının hemen altına dizilmiştir. Ayrıca akciğer kılcal damarları diğer su kuşlarına göre çok daha yoğundur ve yüksek irtifada hiperventilasyon (hızlı solunum) yaptıklarında beyin kan akışını daraltmayan özel bir damar refleksine sahiptirler.',
+                discovery: 'Uydu vericileriyle takip edilen Hint Kazlarının, deniz seviyesinden sadece birkaç saat içinde 7.000 metrenin üzerine tırmanabildiği belgelenmiştir.'
+            },
+            'everestorumcegi': {
+                icon: '🕷️',
+                title: 'Himalaya Zıplayan Örümceği',
+                latin: 'Euophrys omnisuperstes • 6.700 Metre',
+                zone: 'Yüksek Troposfer / Alpin Kaya Zonu (+6.700 m)',
+                badge: 'EN YÜKSEKTE YAŞAYAN YERLEŞİK HAYVAN',
+                accent: '#f87171',
+                bg: '#140709',
+                metrics: [
+                    { label: 'Yaşam İrtifası', val: '6.700 Metre (Everest Yamaçları)' },
+                    { label: 'Vücut Boyu', val: '4 – 5 mm' },
+                    { label: 'Besin Kaynağı', val: 'Rüzgarla Savrulan Donmuş Böcekler' },
+                    { label: 'Barınak', val: 'Güneş Alan Kaya Yarıkları' }
+                ],
+                overview: 'Latince tür adı "omnisuperstes" (her şeyin üzerinde duran) anlamına gelen bu minik zıplayan örümcek, Dünya üzerinde kalıcı olarak en yüksek irtifada yaşayan hayvan türüdür. Bitki örtüsünün tamamen bittiği buz ve kaya bölgesinde, şiddetli rüzgarların aşağı vadilerden yukarı savurduğu böcek ve polenlerle beslenir.',
+                anatomy: 'Koyu kahverengi-siyah gövdesi güneş ışınlarını hızla emerek vücut ısısını yükseltir. Sekiz gözünden öndeki iki büyük gözü mükemmel derinlik algısı sağlar.',
+                adaptation: 'Gece sıcaklıkları -30 °C\'nin altına düştüğünde hücre içi buz kristallerinin dokularını parçalamasını önlemek için vücut sıvılarında gliserol ve antifriz proteinleri biriktirir. Gündüzleri güneş ışığıyla ısınan taşların altında aktifleşir.',
+                discovery: '1924 yılında İngiliz Everest Keşif Gezisi sırasında doğa bilimci R.W.G. Hingston tarafından 6.700 metre yükseklikte keşfedilmiştir.'
+            },
+            'karleopari': {
+                icon: '🐆',
+                title: 'Kar Leoparı',
+                latin: 'Panthera uncia • Dağların Hayaleti',
+                zone: 'Troposfer / Yüksek Dağ Kuşağı (+3.000 – +5.800 m)',
+                badge: 'YÜKSEK İRTİFA ÜST DÜZEY AVCISI',
+                accent: '#94a3b8',
+                bg: '#0b0f17',
+                metrics: [
+                    { label: 'Yaşam İrtifası', val: '3.000 – 5.800 Metre' },
+                    { label: 'Kuyruk Uzunluğu', val: '80 – 105 cm (Denge & Isı)' },
+                    { label: 'Sıçrama Mesafesi', val: 'Tek Sıçrayışta 15 Metre' },
+                    { label: 'Vücut Ağırlığı', val: '32 – 55 kg' }
+                ],
+                overview: 'Orta Asya\'nın sarp dağ silsilelerinde yaşayan Kar Leoparı, yüksek irtifa ekosisteminin en tepesindeki yırtıcıdır. Dağ keçileri ve mavi koyunlarla beslenir; kamuflaj yeteneği sayesinde kayalık arazide neredeyse görünmezdir.',
+                anatomy: 'Kısa ön bacakları, güçlü arka bacakları ve vücut uzunluğuna neredeyse eşit kalın, tüylü kuyruğu dik kayalıklarda kusursuz denge sağlar. Patilerinin altı kalın tüylerle kaplıdır ve doğal kar ayakkabısı görevi görür.',
+                adaptation: 'Geniş ve kısa burun boşlukları, dondurucu dağ havasını akciğerlere ulaşmadan önce ısıtıp nemlendirir. Göğüs kafesi düşük oksijenli ortamda maksimum hava alabilmek için geniştir ve alyuvar sayısı deniz seviyesindeki kedigillere göre daha yüksektir.',
+                discovery: 'Genetik araştırmalar, Kar Leoparının leoparlardan ziyade kaplanlarla (Panthera tigris) daha yakın akraba olduğunu ortaya koymuştur.'
+            },
+            'mavibalina': {
+                icon: '🐋',
+                title: 'Mavi Balina',
+                latin: 'Balaenoptera musculus • 30 Metre',
+                zone: 'Epipelajik (Güneş Işığı Kuşağı) (0 – -200 m)',
+                badge: 'DÜNYA TARİHİNİN EN BÜYÜK HAYVANI',
+                accent: '#38bdf8',
+                bg: '#031324',
+                metrics: [
+                    { label: 'Maksimum Uzunluk', val: '30 – 33 Metre' },
+                    { label: 'Ağırlık', val: '150 – 190 Ton' },
+                    { label: 'Günlük Besin', val: '4 Ton Kril (40 Milyon Kril)' },
+                    { label: 'Ses Şiddeti', val: '188 Desibel (Jet Motorundan Yüksek)' }
+                ],
+                overview: 'Mavi Balina, dinozorlar da dahil olmak üzere Dünya üzerinde yaşamış bilinen en büyük hayvandır. Dili bir Afrika fili ağırlığında, kalbi ise küçük bir otomobil büyüklüğündedir. Güneş ışığı kuşağındaki yoğun kril sürülerini süzerek beslenir.',
+                anatomy: 'Dişleri yoktur; üst çenesinden sarkan keratin yapılı "balina çubukları" (baleen) dev bir süzgeç görevi görür. Tek bir ağız dolusu hamlede kendi vücut ağırlığı kadar suyu ağzına alıp süzebilir.',
+                adaptation: 'Dalış sırasında metabolizmasını korumak için kalp atış hızını dakikada 35 vuruştan 2 vuruşa kadar düşürür (bradikardi) ve kan akışını yalnızca hayati organlar olan beyin ile kalbe yönlendirir.',
+                discovery: '20. yüzyıldaki ticari balina avcılığı nedeniyle nüfusu %99 oranında azalmış, 1966\'da koruma altına alınmasıyla birlikte yavaş yavaş toparlanmaya başlamıştır.'
+            },
+            'fitoplankton': {
+                icon: '🦠',
+                title: 'Fitoplanktonlar (Prochlorococcus)',
+                latin: 'Prochlorococcus marinus • Denizel Mikroalg',
+                zone: 'Epipelajik (Güneş Işığı Kuşağı) (0 – -200 m)',
+                badge: 'GEZEGENİN GÖRÜNMEZ AKCİĞERLERİ',
+                accent: '#34d399',
+                bg: '#031614',
+                metrics: [
+                    { label: 'Hücre Boyutu', val: '0.5 – 0.7 Mikrometre' },
+                    { label: 'Oksijen Katkısı', val: 'Dünya Oksijeninin ~%50\'si' },
+                    { label: 'Küresel Popülasyon', val: '~3 Oktilyon (3 x 10²⁷) Hücre' },
+                    { label: 'Enerji Kaynağı', val: 'Güneş Işığı + Çözünmüş CO₂' }
+                ],
+                overview: 'Çıplak gözle görülemeyen bu mikroskobik fotosentetik organizmalar, okyanusların güneş alan üst 200 metresinde yaşar. Karadaki tüm yağmur ormanlarından daha fazla oksijen üretirler ve atmosferdeki karbondioksiti emerek küresel iklimi dengelerler.',
+                anatomy: 'Prochlorococcus, Dünya üzerindeki en küçük ama sayıca en bol fotosentetik canlıdır. Bir damla deniz suyunda 100.000\'den fazla birey bulunabilir.',
+                adaptation: 'Fotosentez yapabilmek için güneş ışığına ihtiyaç duyduklarından karanlık derinliklere batmamaları gerekir. Bunun için hücre içlerinde sudan hafif yağ damlacıkları depolar ve su direncini artıran dikenli/kanatlı hücre duvarları geliştirirler.',
+                discovery: 'Prochlorococcus, okyanuslarda bu kadar yaygın olmasına rağmen ancak 1988 yılında akış sitometrisi teknolojisiyle keşfedilebilmiştir.'
+            },
+            'buyukbeyaz': {
+                icon: '🦈',
+                title: 'Büyük Beyaz Köpekbalığı',
+                latin: 'Carcharodon carcharias',
+                zone: 'Epipelajik Kuşak (0 – -200 m, Dalışta -1.200 m)',
+                badge: 'ÜST DÜZEY OKYANUS AVCISI',
+                accent: '#93c5fd',
+                bg: '#061326',
+                metrics: [
+                    { label: 'Ortalama Boy', val: '4.5 – 6.1 Metre' },
+                    { label: 'Maksimum Hız', val: '56 – 60 km/saat' },
+                    { label: 'Isırma Kuvveti', val: '~1.8 Ton (18.000 Newton)' },
+                    { label: 'Elektrik Algısı', val: 'Milyarda 1 Volt Hassasiyet' }
+                ],
+                overview: '300 adet tırtıklı, üçgen dişten oluşan sıralı çenesi ve hidrodinamik torpido gövdesiyle okyanus ekosisteminin en etkili avcılarından biridir. Foklar, deniz aslanları ve büyük balıklarla beslenerek denizel besin zincirinin dengesini korur.',
+                anatomy: 'İskeleti kemik yerine hafif ve esnek kıkırdaktan oluşur. Koyu gri sırtı ve beyaz karnı ("kontra-gölgeleme"), yukarıdan ve aşağıdan bakıldığında suyla bütünleşmesini sağlar.',
+                adaptation: 'Burnunun ucundaki jel dolu gözenekler olan "Lorenzini Ampulleri", diğer canlıların kalp atışlarının ve kas hareketlerinin ürettiği milyarda bir voltluk zayıf elektrik alanlarını bile algılar. Ayrıca kısmi sıcakkanlıdır; yüzme kaslarının ürettiği ısıyı koruyarak soğuk sularda bile yüksek hızda avlanabilir.',
+                discovery: 'Yüzgeçlerindeki uydu takip cihazları, Büyük Beyazların Kaliforniya ile Hawaii arasında binlerce kilometrelik okyanus ötesi göçler yaptığını göstermiştir.'
+            },
+            'devmurekkep': {
+                icon: '🦑',
+                title: 'Dev Mürekkep Balığı',
+                latin: 'Architeuthis dux • 13 Metre',
+                zone: 'Mezopelajik (Alacakaranlık Kuşağı) (-300 – -1.000 m)',
+                badge: 'HAYVANLAR ALEMİNİN EN BÜYÜK GÖZLERİ',
+                accent: '#f472b6',
+                bg: '#130616',
+                metrics: [
+                    { label: 'Maksimum Boy', val: '12 – 13 Metre (Dokunaçlar Dahil)' },
+                    { label: 'Göz Çapı', val: '27 cm (Basketbol Topu Büyüklüğünde)' },
+                    { label: 'Kan Pigmenti', val: 'Bakır Bazlı Hemosiyanin (Mavi Kan)' },
+                    { label: 'Baş Düşmanı', val: 'İspermeçet Balinası (Kaşalot)' }
+                ],
+                overview: 'Yüzyıllar boyunca denizcilerin "Kraken" efsanelerine konu olan Dev Mürekkep Balığı, alacakaranlık kuşağının gizemli devidir. Hayatı boyunca zifiri derinliklerde İspermeçet Balinalarıyla ölümcül bir evrimsel silahlanma yarışı içindedir.',
+                anatomy: '8 kısa kolu ve avını yakalamak için hızla fırlattığı 2 uzun av dokunacı vardır. Dokunaçlarındaki vantuzların çevresi keskin kitin dişlerle çevrilidir; bu nedenle balinaların derisinde dairesel yara izleri bırakır.',
+                adaptation: '27 santimetre çapındaki dev gözleri, alacakaranlık kuşağındaki son derece zayıf ışık fotonlarını toplayarak yaklaşan balinaların biyolüminesans planktonları hareket ettirmesiyle oluşan parıltıyı uzaktan fark etmesini sağlar. Kanındaki bakır bazlı hemosiyanin soğuk ve düşük oksijenli sularda oksijen taşır.',
+                discovery: 'Canlı bir Dev Mürekkep Balığı ilk kez 2004 yılında Japon araştırmacılar Tsunemi Kubodera ve Kyoichi Mori tarafından 900 metre derinlikte fotoğraflanmıştır.'
+            },
+            'lanternfish': {
+                icon: '🐟',
+                title: 'Işıklı Fener Balığı (Lanternfish)',
+                latin: 'Myctophum punctatum • Dikey Göçmen',
+                zone: 'Mezopelajik Kuşak (-200 – -1.000 m)',
+                badge: 'EN KALABALIK DERİN DENİZ OMURGALISI',
+                accent: '#38bdf8',
+                bg: '#041221',
+                metrics: [
+                    { label: 'Biyokütle Payı', val: 'Derin Deniz Balıklarının %65\'i' },
+                    { label: 'Boyut', val: '2 – 30 cm Arası' },
+                    { label: 'Günlük Göç', val: 'Her Gece 700m Yukarı Çıkar' },
+                    { label: 'Işık Organı', val: 'Karın Altı Fotofor Dizilimi' }
+                ],
+                overview: 'Dünya okyanuslarındaki tüm derin deniz balık biyokütlesinin yaklaşık %65\'ini oluştururlar. O kadar kalabalıktırlar ki, II. Dünya Savaşı sırasında sonar operatörleri bu balık sürülerini "sahte deniz tabanı" (Deep Scattering Layer) sanmıştır.',
+                anatomy: 'Büyük gözleri ve başı ile gövdesi boyunca sıralanmış ışık üreten fotofor organları bulunur. Her türün fotofor dizilimi parmak izi gibi kendine özgüdür.',
+                adaptation: 'Gündüzleri yırtıcılardan korunmak için 700-1.000 metre derinlikte saklanır, hava karardığında planktonlarla beslenmek için yüzeye göç ederler. Karın altlarındaki fotoforlarla yukarıdan süzülen loş mavi ışığın parlaklığına eşit ışık yayarak ("kontra-aydınlatma") alttan bakan avcılara karşı silüetlerini tamamen silerler.',
+                discovery: 'Her gece gerçekleştirdikleri dikey göç, gezegen üzerindeki en büyük günlük hayvan hareketidir ve karbonun yüzeyden derin okyanusa taşınmasında kilit rol oynar.'
+            },
+            'cammurekkep': {
+                icon: '🪼',
+                title: 'Cam Mürekkep Balığı (Glass Squid)',
+                latin: 'Teuthowenia pellucida • Cranchiidae',
+                zone: 'Mezopelajik Kuşak (-200 – -1.000 m)',
+                badge: 'ŞEFFAF KAMUFLAJ USTASI',
+                accent: '#67e8f9',
+                bg: '#04161c',
+                metrics: [
+                    { label: 'Doku Şeffaflığı', val: '%95 Saydam Vücut' },
+                    { label: 'Boyut', val: '10 – 40 cm' },
+                    { label: 'Göz Koruma', val: 'Göz Altı Fotofor Kamuflajı' },
+                    { label: 'Savunma', val: 'Su Yutup Küre Gibi Şişme' }
+                ],
+                overview: 'Alacakaranlık kuşağında saklanacak kaya veya yosun bulunmadığı için hayatta kalmanın en iyi yolu görünmez olmaktır. Cam Mürekkep Balığı, sindirim bezi ve gözleri dışındaki tüm kas ve deri dokularını tamamen şeffaf hale getirmiştir.',
+                anatomy: 'İnce jelatinimsi mantosu içinden iç organları net şekilde seçilir. Tehlike hissettiğinde başını ve kollarını mantosunun içine çekip suyla şişerek dikenli bir top görünümü alır.',
+                adaptation: 'Göz küreleri ışığı odaklayabilmek için opak olmak zorundadır; bu da alttaki yırtıcılar için karanlık iki nokta oluşturur. Bunu çözmek için gözlerinin hemen altında aşağı doğru ışık yayan özel fotoforlar geliştirerek gözlerinin gölgesini yok eder.',
+                discovery: 'Sindirim organı yemek yedikten sonra görünür hale geldiği için, organını her zaman yukarıdan süzülen ışığa dik tutacak şekilde dikey pozisyonda yüzer.'
+            },
+            'anglerfish': {
+                icon: '🐡',
+                title: 'Kara Şeytan Fener Balığı',
+                latin: 'Melanocetus johnsonii',
+                zone: 'Batipelajik (Gece Yarısı Kuşağı) (-1.000 – -3.000 m)',
+                badge: 'BİYOLÜMİNESANS OLTALI AVCI',
+                accent: '#fb923c',
+                bg: '#160a04',
+                metrics: [
+                    { label: 'Dişi Boyu', val: '15 – 20 cm' },
+                    { label: 'Erkek Boyu', val: '2 – 3 cm (Parazitik Eşleşme)' },
+                    { label: 'Avlanma Aracı', val: 'Bakteri Dolu Işıklı Olta (Esca)' },
+                    { label: 'Mide Kapasitesi', val: 'Kendi Boyunun 2 Katı Av' }
+                ],
+                overview: 'Zifiri karanlık gece yarısı kuşağının simgesi olan Kara Şeytan Fener Balığı, enerji harcamadan avlanmak için kendi ışıklı oltasını kullanır. Yalnızca dişileri ışıklı oltaya ve dev çeneye sahiptir.',
+                anatomy: 'Küremsi siyah gövdesi, iğne gibi içe kıvrık saydam dişleri ve sırt yüzgecinin modifiye olmasıyla oluşan ışıklı oltasıyla dikkat çeker. Gözleri çok küçüktür; avını görmekten çok titreşimle hisseder.',
+                adaptation: 'Oltasının ucundaki kesede biyolüminesans Vibrio bakterileri yaşar; balık kan akışını kontrol ederek ışığı yakıp söndürebilir. Karanlıkta eş bulmak çok zor olduğu için minik erkek birey dişiyi bulduğunda dişleriyle dişinin karnına tutunur; zamanla kan damarları birleşir ve erkek dişinin vücudunda kalıcı bir sperm kaynağına dönüşür.',
+                discovery: '2014 yılında Monterey Bay Akvaryum Araştırma Enstitüsü (MBARI) tarafından uzaktan kumandalı su altı aracıyla 600 metre derinlikte ilk kez canlı olarak görüntülenmiştir.'
+            },
+            'vampirmurekkep': {
+                icon: '🦇',
+                title: 'Vampir Mürekkep Balığı',
+                latin: 'Vampyroteuthis infernalis ("Cehennemden Gelen Vampir")',
+                zone: 'Batipelajik Kuşak (-600 – -1.200 m, Düşük Oksijen Zonu)',
+                badge: '300 MİLYON YILLIK YAŞAYAN FOSİL',
+                accent: '#f43f5e',
+                bg: '#160409',
+                metrics: [
+                    { label: 'Boyut', val: '28 – 30 cm' },
+                    { label: 'Oksijen İhtiyacı', val: '%3 Oksijen Doygunluğunda Yaşar' },
+                    { label: 'Beslenme', val: 'Deniz Karı (Organik Döküntü)' },
+                    { label: 'Savunma', val: 'Parlayan Biyolüminesans Mukus' }
+                ],
+                overview: 'Koyu kırmızı rengi, pelerin benzeri kolları ve parlak mavi gözleri nedeniyle korkutucu bir isim almış olsa da Vampir Mürekkep Balığı zararsız bir çöpçüdür. Ne gerçek bir ahtapot ne de gerçek bir mürekkep balığıdır; kendi takımının hayatta kalan tek üyesidir.',
+                anatomy: 'Kollarının arası ince bir deri perdeyle birleşmiştir ve kollarının iç yüzeyinde diken benzeri yumuşak uzantılar (cirri) bulunur. Başının üzerinde iki kulak benzeri yüzgeci vardır.',
+                adaptation: 'Zifiri karanlıkta siyah mürekkep püskürtmek işe yaramadığı için mürekkep kesesi yoktur; bunun yerine kol uçlarından 10 dakika boyunca parlayan mavi biyolüminesans mukus bulutu püskürterek avcının gözünü kamaştırır. Düşük oksijenli sularda yaşamak için metabolizması tüm kafadanbacaklılar arasında en yavaş olanıdır.',
+                discovery: '1903 yılında Alman deniz biyoloğu Carl Chun tarafından Valdivia derin deniz keşif seferi sırasında tanımlanmıştır.'
+            },
+            'kasalot': {
+                icon: '🐳',
+                title: 'İspermeçet Balinası (Kaşalot)',
+                latin: 'Physeter macrocephalus • -2.250 Metre Dalış',
+                zone: 'Batipelajik Kuşak (0 – -2.250 m)',
+                badge: 'EN DERİNE DALAN MEMELİ & EN BÜYÜK BEYİN',
+                accent: '#38bdf8',
+                bg: '#04101e',
+                metrics: [
+                    { label: 'Maksimum Dalış', val: '2.250 Metre (90 Dakika Nefes)' },
+                    { label: 'Beyin Ağırlığı', val: '7.8 – 9 kg (Dünyanın En Büyüğü)' },
+                    { label: 'Sonar Şiddeti', val: '230 Desibel (En Yüksek Biyolojik Ses)' },
+                    { label: 'Günlük Av', val: '~900 kg Mürekkep Balığı' }
+                ],
+                overview: 'Dişli balinaların en büyüğü olan İspermeçet Balinası, beslenmek için güneşli yüzeyden ayrılıp 2 kilometreden daha derindeki zifiri karanlık gece yarısı kuşağına dalar. Burada Dev Mürekkep Balıklarıyla avlanır.',
+                anatomy: 'Küt ve devasa başı vücut uzunluğunun üçte birini oluşturur. Başının içinde "spermaceti" adı verilen mumsu bir sıvıyla dolu dev bir akustik organ bulunur.',
+                adaptation: 'Karanlıkta görmek yerine başındaki akustik mercekten 230 desibel gücünde ekolokasyon (sonar) tıklamaları göndererek kilometrelerce ötedeki avların üç boyutlu ses haritasını çıkarır. Dalış sırasında göğüs kafesi yüksek basınca uyum sağlamak için esneyerek akciğerlerindeki havayı sıkıştırır ve vurgun (dekompresyon hastalığı) yemesini önler.',
+                discovery: 'Herman Melville\'in ünlü romanı Moby Dick\'e ilham kaynağı olan bu tür, tüm memeliler arasında en karmaşık sosyal tıklama lehçelerine ("coda") sahiptir.'
+            },
+            'dumbo': {
+                icon: '🐙',
+                title: 'Dumbo Ahtapotu',
+                latin: 'Grimpoteuthis bathynectes • -4.000 – -7.000 m',
+                zone: 'Abisopelajik & Üst Hadal Kuşak (-4.000 – -7.000 m)',
+                badge: 'EN DERİNDE YAŞAYAN AHTAPOT CİNSİ',
+                accent: '#c084fc',
+                bg: '#10061c',
+                metrics: [
+                    { label: 'Tespit Derinliği', val: '4.000 – 6.957 Metre' },
+                    { label: 'Ortalama Boy', val: '20 – 30 cm' },
+                    { label: 'Hareket Biçimi', val: 'Kulak Yüzgeçleriyle Süzülme' },
+                    { label: 'Beslenme', val: 'Kabuklular & Solucanları Bütün Yutma' }
+                ],
+                overview: 'Adını Disney\'in uçan fil karakteri Dumbo\'dan alan bu sevimli derin deniz ahtapotu, okyanus tabanının hemen üzerinde kulak benzeri yüzgeçlerini zarifçe çırparak süzülür. Tüm ahtapot türleri arasında en derinde yaşayan cinstir.',
+                anatomy: 'Kolları arasındaki perde oldukça geniştir ve şemsiye gibi açılabilir. Diğer ahtapotların aksine avını parçalayan sert gagası ve dişli dili (radula) zayıftır; bunun yerine avını bütün olarak yutar.',
+                adaptation: 'Zifiri karanlık abisal düzlüklerde avcı yoğunluğu çok düşük olduğu için mürekkep kesesini ve renk değiştirme hücrelerini (kromatofor) evrimsel süreçte kaybetmiştir; böylece değerli enerjisini korur. Yumurtalarını yılın herhangi bir zamanında derin deniz mercanlarının üzerine bırakabilir.',
+                discovery: '2020 yılında Java Çukuru\'nda 6.957 metre derinlikte görüntülenerek ahtapotlar için derinlik rekorunu kırmıştır.'
+            },
+            'tupsolucani': {
+                icon: '🪱',
+                title: 'Dev Tüp Solucanları (Hidrotermal Baca)',
+                latin: 'Riftia pachyptila • 2.4 Metre',
+                zone: 'Abisopelajik Hidrotermal Bacalar (-2.500 – -4.500 m)',
+                badge: 'GÜNEŞSİZ KEMOSENTEZ EKOSİSTEMİ',
+                accent: '#ef4444',
+                bg: '#170505',
+                metrics: [
+                    { label: 'Tüp Uzunluğu', val: '2.4 Metreye Kadar' },
+                    { label: 'Baca Sıcaklığı', val: '+350 °C – +400 °C (Zehirli Sülfür)' },
+                    { label: 'Sindirim Sistemi', val: 'Yok (Ağız ve Mide Bulunmaz)' },
+                    { label: 'Enerji Üretimi', val: 'Kemosentetik Simbiyotik Bakteriler' }
+                ],
+                overview: '1977 yılında Galapagos Yarığı\'nda hidrotermal bacaların keşfedilmesi biyoloji tarihini değiştirdi: Güneş ışığının hiç ulaşmadığı okyanus tabanında, enerjisini tamamen Dünya\'nın iç ısısından ve kimyasal tepkimelerden alan devasa bir ekosistem bulundu. Dev Tüp Solucanları bu ekosistemin merkezindedir.',
+                anatomy: 'Beyaz renkli sert kitin tüplerin içinde yaşarlar ve tepelerinden kırmızı, tüy benzeri solungaç demetleri çıkar. Parlak kırmızı rengi, kanlarındaki yüksek hemoglobin yoğunluğundan kaynaklanır.',
+                adaptation: 'Yetişkin bireylerin ağzı, midesi ve bağırsağı yoktur. Kırmızı solungaçlarıyla sudan oksijen, karbondioksit ve normal canlılar için ölümcül olan hidrojen sülfürü (H₂S) emerek vücutlarındaki "trofozom" organına taşırlar. Burada yaşayan milyarlarca simbiyotik bakteri, hidrojen sülfürü oksitleyerek solucanı besleyen organik şekerler üretir (Kemosentez).',
+                discovery: 'Bu keşif, Jüpiter\'in uydusu Europa ve Satürn\'ün uydusu Enceladus\'un buz altı okyanuslarında da güneşsiz yaşam olabileceği teorisinin temelini oluşturmuştur.'
+            },
+            'tripod': {
+                icon: '🐟',
+                title: 'Tripod Balığı (Üçayaklı Balık)',
+                latin: 'Bathypterois grallator • -4.700 Metre',
+                zone: 'Abisopelajik Çamur Düzlükleri (-900 – -4.700 m)',
+                badge: 'ÜÇ AYAK ÜZERİNDE DURAN PUSUCU',
+                accent: '#22d3ee',
+                bg: '#04131a',
+                metrics: [
+                    { label: 'Gövde Boyu', val: '30 – 36 cm' },
+                    { label: 'Yüzgeç Ayakları', val: '1 Metre Uzunluğunda Sert Işınlar' },
+                    { label: 'Görme Yetisi', val: 'Neredeyse Kör (Titreşim Algılı)' },
+                    { label: 'Üreme Özelliği', val: 'Eşzamanlı Hermafrodit' }
+                ],
+                overview: 'Abisal düzlüklerin uçsuz bucaksız çamur tabanında enerji harcamadan avlanmak için evrimleşmiş ilginç bir balıktır. Yüzgeç ışınlarını üç ayaklı bir sehpa (tripod) gibi tabana dayayarak akıntıya karşı sabit durur.',
+                anatomy: 'İki pelvik yüzgeci ve kuyruk yüzgecinin alt lobu 1 metreye kadar uzamıştır. Yüzerken bu uzantılar yumuşak ve esnektir; ancak tabana indiğinde içlerine sıvı pompalanarak sertleşir ve gövdesini çamurun üzerinde tutar.',
+                adaptation: 'Zifiri karanlıkta gözleri işlevini yitirmiştir; bunun yerine uzun göğüs yüzgeçlerini anten gibi öne uzatarak sudaki küçük karideslerin oluşturduğu en hafif titreşimi hisseder ve avını ağzına yönlendirir. Ayrıca eş bulma şansı düşük olduğu için hem erkek hem dişi üreme organlarına sahiptir (hermafrodit).',
+                discovery: 'Derin deniz denizaltılarıyla yapılan gözlemlerde saatlerce tek bir milim bile kıpırdamadan akıntıyı beklediği kaydedilmiştir.'
+            },
+            'snailfish': {
+                icon: '🐟',
+                title: 'Mariana Salyangoz Balığı',
+                latin: 'Pseudoliparis swirei • -8.178 Metre',
+                zone: 'Hadalpelajik Kuşak (Mariana Çukuru)',
+                badge: 'EN DERİNDE YAŞAYAN BALIK TÜRÜ',
+                accent: '#f472b6',
+                bg: '#130514',
+                metrics: [
+                    { label: 'Yaşam Derinliği', val: '6.000 – 8.178 Metre' },
+                    { label: 'Basınç Ortamı', val: '~800 atm (800 kg/cm²)' },
+                    { label: 'Vücut Yapısı', val: 'Pulsuz, Yarı Saydam & Jelatinimsi' },
+                    { label: 'Basınç Koruyucu', val: 'Yüksek TMAO Molekülü' }
+                ],
+                overview: 'Mariana Salyangoz Balığı, okyanus hendeklerinin ezici basıncında hayatta kalabilen ve bilim dünyasınca bilinen en derin omurgalı canlıdır. 8.200 metrenin altında ise yüksek basınç balık hücrelerinin ozmotik dengesini bozduğu için fizyolojik bir "balık sınırı" oluşur.',
+                anatomy: '10-25 cm uzunluğunda, beyazımsı-pembe yarı saydam derili bir balıktır. Sert kemikler yerine kısmen kıkırdaklı ve esnek bir kafatasına sahiptir; iç organları ve karaciğeri ince derisinin altından görülebilir.',
+                adaptation: 'Aşırı hidrostatik basınç normal proteinlerin yapısını bükerek işlevsiz hale getirir. Mariana Salyangoz Balığı, hücrelerinde yüksek konsantrasyonda TMAO (Trimetilamin N-oksit) molekülü biriktirir. Bu molekül su moleküllerini stabilize ederek proteinlerin basınç altında ezilmesini önler.',
+                discovery: '2014 ve 2017 yıllarında Mariana Çukuru\'na indirilen insansız derin deniz tuzaklarıyla yakalanmış ve yeni bir tür olarak tanımlanmıştır.'
+            },
+            'amfipod': {
+                icon: '🦐',
+                title: 'Süper Dev Amfipod',
+                latin: 'Alicella gigantea • 34 Santimetre',
+                zone: 'Hadalpelajik Kuşak (-6.000 – -10.900 m)',
+                badge: 'DERİN DENİZ GİGANTİZMİ ÖRNEĞİ',
+                accent: '#fb7185',
+                bg: '#160509',
+                metrics: [
+                    { label: 'Maksimum Uzunluk', val: '34 cm (Normalin 20 Katı)' },
+                    { label: 'Yaşam Derinliği', val: '6.000 – 10.900 Metre' },
+                    { label: 'Kabuk Zırhı', val: 'Alüminyum Hidroksit Jel Kaplama' },
+                    { label: 'Beslenme', val: 'Hendek Tabanına Düşen Leşler' }
+                ],
+                overview: 'Sığ sulardaki akrabaları yalnızca 1-2 santimetre büyüklüğünde olan amfipod kabukluları, Mariana ve Kermadec çukurlarının tabanında 34 santimetreye kadar büyüyerek "Derin Deniz Gigantizmi" adı verilen biyolojik olguyu sergiler.',
+                anatomy: 'Beyazımsı kabuklu, çok bacaklı ve güçlü antenli bir karides akrabasıdır. Koku alma reseptörleri çok gelişmiştir; yukarıdan tabana düşen bir balina veya balık leşini kilometrelerce öteden algılar.',
+                adaptation: '4.500 metrenin altındaki aşırı basınç ve soğuk su ("Karbonat Telafi Derinliği"), kabuklu canlıların dış iskeletindeki kalsiyum karbonatı çözerek eritir. Mariana amfipodları bu sorunu aşmak için taban çamurundaki alüminyumu emerek dış iskeletlerinin üzerine koruyucu bir alüminyum hidroksit jel tabakası kaplar.',
+                discovery: '2012 yılında Kermadec Çukuru\'nda 7.000 metre derinliğe indirilen tuzaklarda 34 cm uzunluğunda örnekler yakalanarak bilim dünyasını şaşırtmıştır.'
+            },
+            'ksenofiyor': {
+                icon: '🧫',
+                title: 'Ksenofiyorlar (Dev Tek Hücreliler)',
+                latin: 'Xenophyophorea • 20 cm Tek Hücre',
+                zone: 'Hadalpelajik Kuşak (-6.000 – -10.641 m)',
+                badge: 'DÜNYANIN EN BÜYÜK TEK HÜCRELİLERİ',
+                accent: '#a3e635',
+                bg: '#0b1404',
+                metrics: [
+                    { label: 'Hücre Çapı', val: '10 – 20 Santimetre (Tek Hücre)' },
+                    { label: 'Tespit Derinliği', val: '10.641 Metre (Sirena Deep)' },
+                    { label: 'Ağır Metal Direnci', val: 'Kurşun, Uranyum ve Cıvaya Bağışık' },
+                    { label: 'Yapısal Kabuk', val: 'Mineral Taneciklerinden "Testa"' }
+                ],
+                overview: 'Biyoloji derslerinde tek hücreli canlıların yalnızca mikroskopla görülebildiği öğretilir; ancak Mariana Çukuru\'nun 10.6 kilometre derinliğinde yaşayan Ksenofiyorlar, avuç içi büyüklüğüne (20 cm) ulaşabilen tek hücreli organizmalardır.',
+                anatomy: 'Çok sayıda çekirdeğe sahip dallanmış sitoplazma ağından (granellare) oluşurlar. Çevrelerindeki mineral taneciklerini, sünger iğneciklerini ve mikroskobik kabukları yapıştırarak kendilerine karmaşık süngerimsi bir dış kabuk ("testa") örerler.',
+                adaptation: 'Hücre içi sıvılarında normal canlıları anında öldürecek düzeyde kurşun, uranyum ve cıva gibi ağır metalleri biriktirmelerine rağmen zarar görmezler. Ağır metalleri barit kristalleri içinde hapsederek zehirsizleştirirler ve bu sayede yüksek basınçlı hendek tabanında hayatta kalırlar.',
+                discovery: '2011 yılında Scripps Oşinografi Enstitüsü tarafından Mariana Çukuru\'nun Sirena Deep bölgesinde 10.641 metre derinlikte görüntülenerek en derin yaşam formlarından biri olarak kaydedilmiştir.'
+            }
+        };
+
+        // SEO DİZİNİNİ SAYFA YÜKLENİRKEN HTML İÇİNE BAS (BOTLARIN TÜM VERİYİ OKUMASI İÇİN)
+        const seoContainer = document.getElementById('seo-index-container');
+        if (seoContainer) {
+            seoContainer.innerHTML = Object.entries(encyclopediaDB).map(([key, item]) => `
+                <article id="archive-${key}">
+                    <h3>${item.title} (${item.latin}) — ${item.zone}</h3>
+                    <p>${item.overview} <strong>Adaptasyon:</strong> ${item.adaptation}</p>
+                </article>
+            `).join('');
+        }
+
+        // YENİ SEKMEDE (_BLANK) DETAYLI BİLİMSEL RAPOR SAYFASI OLUŞTURUCU
+        function openDetailPage(entryKey) {
+            const item = encyclopediaDB[entryKey];
+            if (!item) return;
+
+            const newTab = window.open('', '_blank');
+            if (!newTab) {
+                alert('Tarayıcınız yeni sekme açılmasını engelledi. Lütfen açılır pencerelere izin verin.');
+                return;
+            }
+
+            const metricsHtml = item.metrics.map(m => `
+                <div class="metric-card">
+                    <span class="m-label">${m.label}</span>
+                    <strong class="m-val">${m.val}</strong>
+                </div>
+            `).join('');
+
+            const pageHtml = `<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${item.title} (${item.latin}) — Dikey Evren Bilimsel Dosyası</title>
+    <meta name="description" content="${item.title} (${item.latin}) bilimsel incelemesi, anatomik özellikleri ve ekstrem ortam adaptasyonları.">
+    <link rel="canonical" href="https://bektasbiner38.github.io/bektasb/#${entryKey}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: ${item.bg};
+            background-image: radial-gradient(circle at top right, ${item.accent}22, transparent 55%);
+            color: #f8fafc;
+            line-height: 1.7;
+            padding: 40px 20px 80px;
+        }
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 28px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+        }
+        .archive-code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: ${item.accent};
+            letter-spacing: 1px;
+        }
+        .close-tab-btn {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            transition: all 0.2s ease;
+        }
+        .close-tab-btn:hover {
+            background: ${item.accent}33;
+            border-color: ${item.accent};
+        }
+        .hero-card {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid ${item.accent}55;
+            border-radius: 24px;
+            padding: 36px;
+            margin-bottom: 24px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+        }
+        .badge {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: ${item.accent};
+            background: ${item.accent}1f;
+            border: 1px solid ${item.accent}66;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 14px;
+        }
+        .title-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 8px;
+        }
+        .hero-icon {
+            font-size: 3.2rem;
+        }
+        h1 {
+            font-size: 2.3rem;
+            line-height: 1.15;
+        }
+        .latin-sub {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            color: #fde047;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+        .zone-info {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            color: rgba(255,255,255,0.68);
+            margin-bottom: 24px;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+        .metric-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 14px;
+            padding: 14px 16px;
+        }
+        .m-label {
+            display: block;
+            font-size: 0.72rem;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .m-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: ${item.accent};
+        }
+        .section-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 20px;
+            padding: 28px 32px;
+            margin-bottom: 20px;
+        }
+        .section-card h2 {
+            font-size: 1.25rem;
+            color: ${item.accent};
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-card p {
+            font-size: 1.02rem;
+            color: rgba(255,255,255,0.88);
+        }
+        .highlight-box {
+            border-left: 4px solid ${item.accent};
+            background: ${item.accent}12;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-bar">
+            <span class="archive-code">DİKEY EVREN ANSİKLOPEDİSİ // KAYIT: ${entryKey.toUpperCase()}</span>
+            <button class="close-tab-btn" onclick="window.close()">✕ SEKMİYİ KAPAT VE HARİTAYA DÖN</button>
+        </div>
+
+        <div class="hero-card">
+            <span class="badge">${item.badge}</span>
+            <div class="title-row">
+                <span class="hero-icon">${item.icon}</span>
+                <div>
+                    <h1>${item.title}</h1>
+                    <div class="latin-sub">${item.latin}</div>
+                </div>
+            </div>
+            <div class="zone-info">📍 Konum & Katman: ${item.zone}</div>
+            <div class="metrics-grid">${metricsHtml}</div>
+        </div>
+
+        <div class="section-card">
+            <h2>📘 Genel Bilimsel İnceleme</h2>
+            <p>${item.overview}</p>
+        </div>
+
+        <div class="section-card">
+            <h2>🔬 Yapısal & Anatomik Özellikler</h2>
+            <p>${item.anatomy}</p>
+        </div>
+
+        <div class="section-card highlight-box">
+            <h2>🧬 Ekstrem Ortam Adaptasyonu</h2>
+            <p>${item.adaptation}</p>
+        </div>
+
+        <div class="section-card">
+            <h2>🧭 Keşif & Araştırma Tarihi</h2>
+            <p>${item.discovery}</p>
+        </div>
+    </div>
+</body>
+</html>`;
+
+            newTab.document.open();
+            newTab.document.write(pageHtml);
+            newTab.document.close();
+        }
+
+        // Tüm target="_blank" kartlarına tıklama olayını bağla
+        document.querySelectorAll('.interactive-item').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const entryKey = link.dataset.entry;
+                openDetailPage(entryKey);
+            });
+        });
+
+        // KATMAN TAKİBİ, TELEMETRİ, SES VE PARTİKÜL SİSTEMİ
+        const layers = Array.from(document.querySelectorAll('.layer'));
+        const altDisplay = document.getElementById('altitude-display');
+        const pressureDisplay = document.getElementById('pressure-display');
+        const tempDisplay = document.getElementById('temp-display');
+        const lightDisplay = document.getElementById('light-display');
+        const zoneDisplay = document.getElementById('zone-display');
+        const navButtons = document.querySelectorAll('.quick-nav button');
+
+        const layerColors = {
+            'deep-space': '#02040a',
+            'thermosphere': '#081229',
+            'stratosphere': '#172554',
+            'troposphere': '#1d4ed8',
+            'sea-level': '#0284c7',
+            'epipelagic': '#0369a1',
+            'mesopelagic': '#0c4a6e',
+            'bathypelagic': '#062038',
+            'abyssopelagic': '#030f1d',
+            'hadalpelagic': '#010409'
+        };
+
+        let visualMode = 'sky';
+        let currentLayerId = 'sea-level';
+
+        const layerSoundProfiles = {
+            'deep-space': { label: 'DERİN UZAY', filterFreq: 120, filterQ: 2.5, noiseGain: 0.07, osc1Freq: 42, osc1Type: 'sine', osc2Freq: 63, osc2Type: 'sine', droneGain: 0.12, lfoRate: 0.07, lfoDepth: 20 },
+            'thermosphere': { label: 'TERMOSFER', filterFreq: 780, filterQ: 5.0, noiseGain: 0.10, osc1Freq: 146.8, osc1Type: 'sine', osc2Freq: 293.6, osc2Type: 'triangle', droneGain: 0.06, lfoRate: 0.24, lfoDepth: 160 },
+            'stratosphere': { label: 'STRATOSFER', filterFreq: 310, filterQ: 1.6, noiseGain: 0.18, osc1Freq: 110, osc1Type: 'sine', osc2Freq: 165, osc2Type: 'sine', droneGain: 0.045, lfoRate: 0.11, lfoDepth: 55 },
+            'troposphere': { label: 'TROPOSFER', filterFreq: 590, filterQ: 1.2, noiseGain: 0.44, osc1Freq: 87.3, osc1Type: 'triangle', osc2Freq: 130.8, osc2Type: 'sine', droneGain: 0.05, lfoRate: 0.30, lfoDepth: 210 },
+            'sea-level': { label: 'DENİZ SEVİYESİ', filterFreq: 420, filterQ: 0.9, noiseGain: 0.36, osc1Freq: 73.4, osc1Type: 'sine', osc2Freq: 110, osc2Type: 'sine', droneGain: 0.055, lfoRate: 0.18, lfoDepth: 150 },
+            'epipelagic': { label: 'GÜNEŞ KUŞAĞI', filterFreq: 320, filterQ: 1.7, noiseGain: 0.38, osc1Freq: 65.4, osc1Type: 'sine', osc2Freq: 98, osc2Type: 'triangle', droneGain: 0.065, lfoRate: 0.2, lfoDepth: 85 },
+            'mesopelagic': { label: 'ALACAKARANLIK', filterFreq: 210, filterQ: 2.1, noiseGain: 0.41, osc1Freq: 55, osc1Type: 'sine', osc2Freq: 82.4, osc2Type: 'triangle', droneGain: 0.08, lfoRate: 0.14, lfoDepth: 55 },
+            'bathypelagic': { label: 'GECE YARISI', filterFreq: 150, filterQ: 2.6, noiseGain: 0.45, osc1Freq: 49, osc1Type: 'sine', osc2Freq: 73.4, osc2Type: 'sine', droneGain: 0.095, lfoRate: 0.1, lfoDepth: 35 },
+            'abyssopelagic': { label: 'ABİSAL BÖLGE', filterFreq: 110, filterQ: 3.3, noiseGain: 0.48, osc1Freq: 41.2, osc1Type: 'sine', osc2Freq: 61.7, osc2Type: 'triangle', droneGain: 0.11, lfoRate: 0.07, lfoDepth: 22 },
+            'hadalpelagic': { label: 'MARİANA ÇUKURU', filterFreq: 80, filterQ: 4.2, noiseGain: 0.54, osc1Freq: 36.7, osc1Type: 'sine', osc2Freq: 55, osc2Type: 'sine', droneGain: 0.13, lfoRate: 0.05, lfoDepth: 15 }
+        };
+
+        const audioToggleBtn = document.getElementById('audio-toggle');
+        let audioCtx = null;
+        let masterGain = null;
+        let droneOsc1 = null;
+        let droneOsc2 = null;
+        let droneGainNode = null;
+        let filterNode = null;
+        let noiseGain = null;
+        let lfoOsc = null;
+        let lfoGain = null;
+        let isAudioOn = false;
+
+        function createPinkNoiseBuffer(ctx) {
+            const bufferSize = ctx.sampleRate * 3;
+            const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+            const output = buffer.getChannelData(0);
+            let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+            for (let i = 0; i < bufferSize; i++) {
+                const white = Math.random() * 2 - 1;
+                b0 = 0.99886 * b0 + white * 0.0555179;
+                b1 = 0.99332 * b1 + white * 0.0750759;
+                b2 = 0.96900 * b2 + white * 0.1538520;
+                b3 = 0.86650 * b3 + white * 0.3104856;
+                b4 = 0.55000 * b4 + white * 0.5329522;
+                b5 = -0.7616 * b5 - white * 0.0168980;
+                output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+                b6 = white * 0.115926;
+            }
+            return buffer;
+        }
+
+        function initAudio() {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContextClass();
+
+            masterGain = audioCtx.createGain();
+            masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+            masterGain.connect(audioCtx.destination);
+
+            const noiseSource = audioCtx.createBufferSource();
+            noiseSource.buffer = createPinkNoiseBuffer(audioCtx);
+            noiseSource.loop = true;
+
+            filterNode = audioCtx.createBiquadFilter();
+            filterNode.type = 'lowpass';
+            filterNode.frequency.setValueAtTime(300, audioCtx.currentTime);
+
+            noiseGain = audioCtx.createGain();
+            noiseGain.gain.setValueAtTime(0.35, audioCtx.currentTime);
+
+            lfoOsc = audioCtx.createOscillator();
+            lfoOsc.type = 'sine';
+            lfoOsc.frequency.setValueAtTime(0.15, audioCtx.currentTime);
+
+            lfoGain = audioCtx.createGain();
+            lfoGain.gain.setValueAtTime(90, audioCtx.currentTime);
+
+            lfoOsc.connect(lfoGain);
+            lfoGain.connect(filterNode.frequency);
+
+            noiseSource.connect(filterNode);
+            filterNode.connect(noiseGain);
+            noiseGain.connect(masterGain);
+
+            droneOsc1 = audioCtx.createOscillator();
+            droneOsc1.type = 'sine';
+            droneOsc1.frequency.setValueAtTime(65, audioCtx.currentTime);
+
+            droneOsc2 = audioCtx.createOscillator();
+            droneOsc2.type = 'triangle';
+            droneOsc2.frequency.setValueAtTime(98, audioCtx.currentTime);
+
+            droneGainNode = audioCtx.createGain();
+            droneGainNode.gain.setValueAtTime(0.06, audioCtx.currentTime);
+
+            droneOsc1.connect(droneGainNode);
+            droneOsc2.connect(droneGainNode);
+            droneGainNode.connect(masterGain);
+
+            noiseSource.start();
+            lfoOsc.start();
+            droneOsc1.start();
+            droneOsc2.start();
+        }
+
+        function updateAudioButtonLabel() {
+            if (!isAudioOn) {
+                audioToggleBtn.textContent = '🔇 KATMAN SESİ: KAPALI';
+                audioToggleBtn.classList.remove('active');
+                return;
+            }
+            const profile = layerSoundProfiles[currentLayerId] || layerSoundProfiles['sea-level'];
+            audioToggleBtn.textContent = `🔊 SES: AÇIK • ${profile.label}`;
+            audioToggleBtn.classList.add('active');
+        }
+
+        function applyLayerSound(layerId) {
+            updateAudioButtonLabel();
+            if (!isAudioOn || !audioCtx) return;
+
+            const profile = layerSoundProfiles[layerId] || layerSoundProfiles['sea-level'];
+            const now = audioCtx.currentTime;
+
+            filterNode.frequency.cancelScheduledValues(now);
+            filterNode.frequency.setTargetAtTime(profile.filterFreq, now, 0.25);
+            filterNode.Q.setTargetAtTime(profile.filterQ, now, 0.25);
+
+            noiseGain.gain.setTargetAtTime(profile.noiseGain, now, 0.25);
+
+            droneOsc1.type = profile.osc1Type;
+            droneOsc2.type = profile.osc2Type;
+            droneOsc1.frequency.setTargetAtTime(profile.osc1Freq, now, 0.3);
+            droneOsc2.frequency.setTargetAtTime(profile.osc2Freq, now, 0.3);
+            droneGainNode.gain.setTargetAtTime(profile.droneGain, now, 0.25);
+
+            lfoOsc.frequency.setTargetAtTime(profile.lfoRate, now, 0.3);
+            lfoGain.gain.setTargetAtTime(profile.lfoDepth, now, 0.3);
+        }
+
+        audioToggleBtn.addEventListener('click', () => {
+            if (!audioCtx) {
+                initAudio();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            isAudioOn = !isAudioOn;
+            const now = audioCtx.currentTime;
+
+            if (isAudioOn) {
+                masterGain.gain.cancelScheduledValues(now);
+                masterGain.gain.setTargetAtTime(0.7, now, 0.15);
+                applyLayerSound(currentLayerId);
+            } else {
+                masterGain.gain.cancelScheduledValues(now);
+                masterGain.gain.setTargetAtTime(0.0001, now, 0.12);
+                updateAudioButtonLabel();
+            }
+        });
+
+        function formatAltitude(meters) {
+            const abs = Math.abs(Math.round(meters));
+            const sign = meters > 0 ? '+' : (meters < 0 ? '-' : '');
+            if (abs >= 10000) {
+                return `${sign}${(abs / 1000).toLocaleString('tr-TR', { maximumFractionDigits: 1 })} km`;
+            }
+            return `${sign}${abs.toLocaleString('tr-TR')} m`;
+        }
+
+        function updateTelemetry() {
+            const viewportCenter = window.innerHeight / 2;
+            const layerCenters = layers.map(layer => {
+                const rect = layer.getBoundingClientRect();
+                return {
+                    el: layer,
+                    center: rect.top + rect.height / 2,
+                    alt: parseFloat(layer.dataset.alt),
+                    zone: layer.dataset.zone,
+                    light: layer.dataset.light
+                };
+            });
+
+            let closest = layerCenters[0];
+            let minDist = Infinity;
+            layerCenters.forEach(item => {
+                const d = Math.abs(viewportCenter - item.center);
+                if (d < minDist) {
+                    minDist = d;
+                    closest = item;
+                }
+            });
+
+            let interpolatedAlt = closest.alt;
+            for (let i = 0; i < layerCenters.length - 1; i++) {
+                const upper = layerCenters[i];
+                const lower = layerCenters[i + 1];
+                if (viewportCenter >= upper.center && viewportCenter <= lower.center) {
+                    const ratio = (viewportCenter - upper.center) / (lower.center - upper.center);
+                    interpolatedAlt = upper.alt + ratio * (lower.alt - upper.alt);
+                    break;
+                }
+            }
+
+            const id = closest.el.id;
+            document.body.style.backgroundColor = layerColors[id] || '#0284c7';
+
+            if (id !== currentLayerId) {
+                currentLayerId = id;
+                applyLayerSound(currentLayerId);
+            }
+
+            if (id === 'deep-space') visualMode = 'space';
+            else if (id === 'thermosphere') visualMode = 'aurora';
+            else if (id === 'stratosphere') visualMode = 'strato';
+            else if (interpolatedAlt >= 0) visualMode = 'sky';
+            else if (interpolatedAlt > -1000) visualMode = 'ocean-light';
+            else visualMode = 'ocean-deep';
+
+            navButtons.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.target === id);
+            });
+
+            altDisplay.textContent = formatAltitude(interpolatedAlt);
+            zoneDisplay.textContent = closest.zone;
+            lightDisplay.textContent = closest.light;
+
+            if (interpolatedAlt > 50) {
+                const pressure = Math.max(0, Math.exp(-interpolatedAlt / 8500));
+                pressureDisplay.textContent = pressure < 0.001 ? '< 0.001 atm' : `${pressure.toFixed(3)} atm`;
+                if (interpolatedAlt > 85000) {
+                    tempDisplay.textContent = '+500 °C (Kinetik)';
+                } else if (interpolatedAlt > 12000) {
+                    tempDisplay.textContent = '-50 °C (Ozon)';
+                } else {
+                    tempDisplay.textContent = `${Math.round(20 - (interpolatedAlt / 1000) * 6.5)} °C`;
+                }
+            } else if (interpolatedAlt >= -50 && interpolatedAlt <= 50) {
+                pressureDisplay.textContent = '1.00 atm';
+                tempDisplay.textContent = '20 °C';
+            } else {
+                const depth = Math.abs(interpolatedAlt);
+                const pressure = (1 + depth / 10).toFixed(0);
+                const temp = depth > 1000 ? '2 °C' : `${Math.max(4, Math.round(20 - (depth / 1000) * 16))} °C`;
+                pressureDisplay.textContent = `${Number(pressure).toLocaleString('tr-TR')} atm`;
+                tempDisplay.textContent = temp;
+            }
+        }
+
+        window.addEventListener('load', () => {
+            const seaLevelEl = document.getElementById('sea-level');
+            if (seaLevelEl) {
+                seaLevelEl.scrollIntoView({ behavior: 'instant', block: 'center' });
+            }
+            updateTelemetry();
+        });
+
+        window.addEventListener('scroll', updateTelemetry);
+
+        navButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetEl = document.getElementById(btn.dataset.target);
+                if (targetEl) {
+                    targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+        });
+
+        // GELİŞMİŞ HTML5 CANVAS ANİMASYON SİSTEMİ
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let stars = [];
+        let clouds = [];
+        let bubbles = [];
+        let marineSnow = [];
+        let shootingStar = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const starTints = ['255, 255, 255', '219, 234, 254', '254, 249, 195', '186, 230, 253'];
+        for (let i = 0; i < 165; i++) {
+            const depth = Math.random();
+            stars.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: 0.5 + depth * 1.9,
+                twinkleSpeed: 0.0015 + depth * 0.003,
+                phase: Math.random() * Math.PI * 2,
+                driftX: (depth - 0.5) * 0.09,
+                tint: starTints[i % starTints.length]
+            });
+        }
+
+        for (let i = 0; i < 9; i++) {
+            clouds.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                width: 190 + Math.random() * 230,
+                height: 45 + Math.random() * 42,
+                speed: 0.18 + Math.random() * 0.35,
+                alpha: 0.04 + Math.random() * 0.06
+            });
+        }
+
+        for (let i = 0; i < 65; i++) {
+            bubbles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: 1.5 + Math.random() * 5,
+                speed: 0.5 + Math.random() * 1.4,
+                wobblePhase: Math.random() * Math.PI * 2,
+                wobbleAmp: 0.4 + Math.random() * 0.9
+            });
+        }
+
+        for (let i = 0; i < 95; i++) {
+            const isBio = i < 24;
+            marineSnow.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: isBio ? (2.5 + Math.random() * 3.5) : (0.8 + Math.random() * 1.6),
+                speedY: isBio ? (0.12 + Math.random() * 0.22) : (0.25 + Math.random() * 0.45),
+                driftX: (Math.random() - 0.5) * 0.35,
+                isBio,
+                hue: i % 2 === 0 ? 188 : 162,
+                phase: Math.random() * Math.PI * 2
+            });
+        }
+
+        function drawAurora(time) {
+            ctx.save();
+            const bands = 3;
+            for (let b = 0; b < bands; b++) {
+                ctx.beginPath();
+                const baseY = canvas.height * (0.18 + b * 0.11);
+                for (let x = 0; x <= canvas.width + 40; x += 40) {
+                    const wave =
+                        Math.sin(x * 0.004 + time * 0.0008 + b * 1.7) * 45 +
+                        Math.cos(x * 0.009 - time * 0.0012 + b) * 20;
+                    const y = baseY + wave;
+                    if (x === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.lineTo(canvas.width, baseY + 130);
+                ctx.lineTo(0, baseY + 130);
+                ctx.closePath();
+
+                const grad = ctx.createLinearGradient(0, baseY - 50, 0, baseY + 130);
+                if (b === 0) {
+                    grad.addColorStop(0, 'rgba(34, 197, 94, 0)');
+                    grad.addColorStop(0.45, 'rgba(52, 211, 153, 0.14)');
+                    grad.addColorStop(1, 'rgba(34, 197, 94, 0)');
+                } else if (b === 1) {
+                    grad.addColorStop(0, 'rgba(56, 189, 248, 0)');
+                    grad.addColorStop(0.5, 'rgba(56, 189, 248, 0.13)');
+                    grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+                } else {
+                    grad.addColorStop(0, 'rgba(168, 85, 247, 0)');
+                    grad.addColorStop(0.5, 'rgba(192, 132, 252, 0.09)');
+                    grad.addColorStop(1, 'rgba(168, 85, 247, 0)');
+                }
+                ctx.fillStyle = grad;
+                ctx.fill();
+            }
+            ctx.restore();
+        }
+
+        function drawSunRays(time) {
+            ctx.save();
+            const rayCount = 6;
+            for (let i = 0; i < rayCount; i++) {
+                const sway = Math.sin(time * 0.0006 + i * 1.3) * 65;
+                const topX = (canvas.width / (rayCount - 1)) * i + sway;
+                const bottomX = topX + 180 + Math.cos(time * 0.0005 + i) * 50;
+
+                const grad = ctx.createLinearGradient(topX, 0, bottomX, canvas.height);
+                grad.addColorStop(0, 'rgba(224, 242, 254, 0.11)');
+                grad.addColorStop(0.6, 'rgba(125, 211, 252, 0.04)');
+                grad.addColorStop(1, 'rgba(2, 132, 199, 0)');
+
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.moveTo(topX - 45, 0);
+                ctx.lineTo(topX + 45, 0);
+                ctx.lineTo(bottomX + 130, canvas.height);
+                ctx.lineTo(bottomX - 50, canvas.height);
+                ctx.closePath();
+                ctx.fill();
+            }
+            ctx.restore();
+        }
+
+        function animateParticles(time = 0) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (visualMode === 'space' || visualMode === 'aurora') {
+                if (visualMode === 'aurora') {
+                    drawAurora(time);
+                }
+
+                stars.forEach(s => {
+                    s.x += s.driftX;
+                    if (s.x < 0) s.x = canvas.width;
+                    if (s.x > canvas.width) s.x = 0;
+
+                    const alpha = 0.25 + 0.7 * (0.5 + 0.5 * Math.sin(time * s.twinkleSpeed + s.phase));
+                    ctx.fillStyle = `rgba(${s.tint}, ${alpha.toFixed(2)})`;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                if (!shootingStar && Math.random() < 0.007) {
+                    shootingStar = {
+                        x: Math.random() * canvas.width * 0.85,
+                        y: Math.random() * canvas.height * 0.35,
+                        vx: 9 + Math.random() * 4,
+                        vy: 4 + Math.random() * 2.5,
+                        life: 40,
+                        maxLife: 40
+                    };
+                }
+                if (shootingStar) {
+                    const opacity = shootingStar.life / shootingStar.maxLife;
+                    const tailX = shootingStar.x - shootingStar.vx * 5;
+                    const tailY = shootingStar.y - shootingStar.vy * 5;
+                    const grad = ctx.createLinearGradient(shootingStar.x, shootingStar.y, tailX, tailY);
+                    grad.addColorStop(0, `rgba(255, 255, 255, ${opacity})`);
+                    grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = 2.2;
+                    ctx.beginPath();
+                    ctx.moveTo(shootingStar.x, shootingStar.y);
+                    ctx.lineTo(tailX, tailY);
+                    ctx.stroke();
+
+                    shootingStar.x += shootingStar.vx;
+                    shootingStar.y += shootingStar.vy;
+                    shootingStar.life--;
+                    if (shootingStar.life <= 0) shootingStar = null;
+                }
+            } else if (visualMode === 'strato') {
+                clouds.forEach((c, idx) => {
+                    c.x += c.speed * 0.75;
+                    if (c.x - c.width > canvas.width) {
+                        c.x = -c.width;
+                        c.y = Math.random() * canvas.height;
+                    }
+                    ctx.save();
+                    const yOffset = Math.sin(time * 0.0006 + idx) * 10;
+                    ctx.fillStyle = `rgba(199, 210, 254, ${(c.alpha * 0.75).toFixed(3)})`;
+                    ctx.beginPath();
+                    ctx.ellipse(c.x, c.y + yOffset, c.width * 0.65, c.height * 0.25, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                });
+            } else if (visualMode === 'sky') {
+                clouds.forEach(c => {
+                    c.x += c.speed;
+                    if (c.x - c.width > canvas.width) {
+                        c.x = -c.width;
+                        c.y = Math.random() * canvas.height;
+                    }
+                    ctx.save();
+                    ctx.fillStyle = `rgba(255, 255, 255, ${c.alpha})`;
+                    ctx.beginPath();
+                    ctx.ellipse(c.x, c.y, c.width * 0.5, c.height * 0.5, 0, 0, Math.PI * 2);
+                    ctx.ellipse(c.x - c.width * 0.25, c.y + 8, c.width * 0.32, c.height * 0.38, 0, 0, Math.PI * 2);
+                    ctx.ellipse(c.x + c.width * 0.28, c.y + 6, c.width * 0.35, c.height * 0.4, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                });
+            } else if (visualMode === 'ocean-light') {
+                drawSunRays(time);
+
+                bubbles.forEach(b => {
+                    b.y -= b.speed;
+                    b.x += Math.sin(time * 0.002 + b.wobblePhase) * b.wobbleAmp;
+                    if (b.y < -20) {
+                        b.y = canvas.height + 20;
+                        b.x = Math.random() * canvas.width;
+                    }
+
+                    ctx.strokeStyle = 'rgba(224, 242, 254, 0.55)';
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+                    ctx.beginPath();
+                    ctx.arc(b.x - b.radius * 0.3, b.y - b.radius * 0.3, b.radius * 0.28, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+            } else if (visualMode === 'ocean-deep') {
+                marineSnow.forEach(m => {
+                    m.y += m.speedY;
+                    m.x += m.driftX + Math.sin(time * 0.001 + m.phase) * 0.15;
+
+                    if (m.y > canvas.height + 15) {
+                        m.y = -15;
+                        m.x = Math.random() * canvas.width;
+                    }
+                    if (m.x < 0) m.x = canvas.width;
+                    if (m.x > canvas.width) m.x = 0;
+
+                    if (m.isBio) {
+                        const pulseAlpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(time * 0.0025 + m.phase));
+                        const radGrad = ctx.createRadialGradient(m.x, m.y, 0.5, m.x, m.y, m.radius * 3.5);
+                        radGrad.addColorStop(0, `hsla(${m.hue}, 95%, 72%, ${pulseAlpha})`);
+                        radGrad.addColorStop(1, `hsla(${m.hue}, 95%, 55%, 0)`);
+
+                        ctx.fillStyle = radGrad;
+                        ctx.beginPath();
+                        ctx.arc(m.x, m.y, m.radius * 3.5, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else {
+                        ctx.fillStyle = 'rgba(203, 213, 225, 0.28)';
+                        ctx.beginPath();
+                        ctx.arc(m.x, m.y, m.radius, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                });
+            }
+
+            requestAnimationFrame(animateParticles);
+        }
+        requestAnimationFrame(animateParticles);
+    </script>
+</body>
+</html>
