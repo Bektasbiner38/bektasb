@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bektasbiner38.github.io/bektasb/sitemap.xml
